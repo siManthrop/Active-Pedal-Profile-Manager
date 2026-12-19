@@ -12,6 +12,15 @@ const E=JSON.parse(scripts[3]),DATA=JSON.parse(scripts[0]);
 const ctx=vm.createContext({TextEncoder,TextDecoder,crypto:crypto.webcrypto,DATA,E,assert});
 const run=s=>vm.runInContext(s,ctx);
 run(scripts[1]);
+assert.equal(run('nativeMinFromMmShared(15,60)'),25);
+assert.equal(run('nativeMinFromMmShared(15,50)'),30);
+assert.equal(run('boundedShared(60,60,nativeMinFromMmShared(15,60))'),45);
+for(const val of [-1,60,61,NaN,Infinity])assert(Number.isNaN(run('nativeMinFromMmShared('+val+',60)')));
+assert.ok(html.includes("strokeInput.addEventListener('input',syncFromMm,true)"));
+assert.ok(html.includes('id="confirmDialog"'));
+assert.equal((html.match(/id="confirmDialog"/g)||[]).length,1);
+assert.doesNotMatch(html,/tnAck|cnAck|TestBench|v15 raw/i);
+console.log('PASS X-Min conversion and limits, shared dialog and distribution checks.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
 run('const N=9.80665;'+s.slice(s.indexOf('function parseMeasurement77'),s.indexOf("$('measurement77').addEventListener")));
@@ -43,13 +52,13 @@ const evidenceCtx=vm.createContext({
  table(){},resetButton(id,fn){assert.equal(id,'evidenceCSV');clickCSV=fn},
  dl(name,content,type){assert.equal(type,'text/csv');downloaded=content}
 });
-const start=s.indexOf("E['P-Active brake · 6 sweeps · v15 raw']=");
+const start=s.indexOf("// Rights are assigned by dataset.");
 const end=s.indexOf('// Native pedal role controls',start);
 assert.ok(start>0&&end>start);
 vm.runInContext('const rows=k=>E[k].slice(1);\n'+s.match(/^function csv\(.*$/m)[0]+'\n'+s.slice(start,end),evidenceCtx);
-assert.equal(Object.keys(evidenceCtx.E).length,16);
+assert.equal(Object.keys(evidenceCtx.E).length,15);
 for(const [key,dataset] of Object.entries(evidenceCtx.E)){
- const own=['Validation','P-Active brake · 6 sweeps · v15 raw'].includes(key);
+ const own=key==='Validation';
  elements.evidenceType.value=key;elements.evidenceType.change();downloaded=null;clickCSV();
  assert.equal(elements.datasetRights.textContent.includes('CC BY-SA 4.0'),own,key);
  const lines=downloaded.split('\r\n');
@@ -68,4 +77,4 @@ for(const [key,dataset] of Object.entries(evidenceCtx.E)){
   if(key==='Throttle points')assert.ok(suffix.includes('E-'+({M:'T01',N:'T02',R:'T03'})[row[1]]));
  }
 }
-console.log('PASS license scope, selection and CSV credits across all 16 Evidence tables.');
+console.log('PASS license scope, selection and CSV credits across all 15 Evidence tables.');

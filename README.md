@@ -2,7 +2,7 @@
 
 Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a single HTML file in your browser, edit the force curve and save a native profile for manual import in SimPro Manager.
 
-**[Download v1.0.2 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.2/Active-Pedal-Profile-Manager-v1.0.2.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.2) · [Deutsche Anleitung](README.de.md)
+**[Download v1.0.3 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.3/Active-Pedal-Profile-Manager-v1.0.3.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.3) · [Deutsche Anleitung](README.de.md)
 
 The editor runs offline. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
@@ -13,9 +13,11 @@ The editor runs offline. It needs no installation, account, local server, SimHub
 
 1. Extract the release ZIP and open `Active-Pedal-Profile-Manager.html` in a desktop browser.
 2. Select **Brake**, **Throttle** or **Clutch**. Choose a vehicle class or pedal type and review the force curve.
-3. Check the force and travel settings against your own setup. X-Min reserves part of the stroke. For example, a 60 mm stroke and 25% X-Min leave 45 mm for the working curve.
-4. Select **Export SimPro Profile**. For throttle or clutch, review the acknowledgement in the export section first. Keep the native file without a file extension. JSON and CSV downloads are for settings and research.
+3. Enter full stroke and **X-Min** in millimetres. For example, 60 mm of stroke and 15 mm of X-Min leave up to 45 mm of working travel. X-Max is X-Min plus the actual working travel. Editing full stroke keeps your X-Min in millimetres. A blank, negative or out-of-range X-Min blocks export.
+4. Review the suggested name or enter your own and optionally append the date. Select **Export SimPro Profile**. The same dialog shows role, force, travel, X-Min, X-Max and warnings for all three roles. Choose **Download profile** to save the reviewed file without an extension. **Cancel** or Escape closes the dialog without downloading.
 5. Back up your existing settings, import the new file manually in SimPro and check the role, mapping, limits, curve and effects before activation.
+
+On wide screens the chart is on the left and controls are on the right. Compact screens stack the sections. See the [changelog](CHANGELOG.md).
 
 ## What you can edit
 
@@ -25,13 +27,15 @@ The editor runs offline. It needs no installation, account, local server, SimHub
 | Throttle | Four models, static press curve, separate research preview for return and damping |
 | Clutch | Four models, peak and falling force, optional fixed bite feedback |
 | Effect library | Frequency and strength models for exploration, kept separate from native profile export |
-| Evidence & tests | Source tables, assumptions, aggregate observations and a local measurement CSV viewer |
+| Evidence & tests | Source tables, assumptions, validation checklist and a local measurement CSV viewer |
 
-Use **Save / load my settings** to keep editor settings across sessions. The editor does not automatically read your existing SimPro profiles. It never activates a profile or commands the pedal.
+Use **Save / load my settings** to keep editor settings across sessions. Version 1 settings files continue to store X-Min as a percentage of full stroke. Loading them restores the millimetre display. The editor does not automatically read your existing SimPro profiles. It never activates a profile or commands the pedal.
+
+If you see **STOP** because G compensation would make the curve non-monotonic, review the mass and exponent under **Advanced · G-force compensation** or turn compensation off. This can occur with the default settings for F1 2010-2025.
 
 ## What was tested
 
-Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.2 reproduced the three returned profiles offline after accounting for the new profile IDs. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
+Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.3 reproduced the three returned profiles offline after accounting for the new profile IDs. No live import was repeated for this release. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
 
 Vehicle targets include estimates. Physical force, travel and effect strength depend on your setup. The software ceilings of 180 kgf and 73.67 mm are not verified operating limits. No test profile was activated in the file round-trip tests.
 
@@ -46,7 +50,7 @@ Independent community project by **siManthrop**. Unaffiliated with SIMAGIC. SimP
 ## Licenses and attribution
 
 - The original software and software documentation are available under the [MIT License](LICENSE).
-- Project validation reports, the validation checklist and the six-sweep brake compilation are covered by [CC BY-SA 4.0 within the listed scope](EVIDENCE-LICENSE.md).
+- The validation report, listed in-app notes and validation checklist are covered by [CC BY-SA 4.0 within the listed scope](EVIDENCE-LICENSE.md).
 - Other embedded data, digitized curves and third-party material have separate terms. See [source credits](THIRD-PARTY-NOTICES.md). The combined HTML includes these notices in **Evidence & tests**.
 
-Version 1.0.2 adds three trailing columns for sources, credits and reuse terms to Evidence table CSV downloads. Native SimPro exports, curve CSV files and saved settings keep their existing formats.
+Evidence CSV files retain three trailing columns for sources, credits and reuse terms. Native SimPro exports, curve CSV files and saved settings keep their existing formats.

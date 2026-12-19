@@ -15,7 +15,7 @@ for(const side of [0,1]){
 for(const mode of [1,3]){
  for(const row of E[mode===1?'Clutch models':'Throttle profiles'].slice(1)){
   for(const min of [0,20]){
-   const stroke=60,travel=bounded787(mode===1?row[8]:row[1],stroke,min),settings={tStroke:stroke,cStroke:stroke,cPeakPos:row[3],cFixedF:Math.max(20,row[11]),cFixedA:row[12],cSmooth:row[10]};
+   const stroke=60,travel=boundedShared(mode===1?row[8]:row[1],stroke,min),settings={tStroke:stroke,cStroke:stroke,cPeakPos:row[3],cFixedF:Math.max(20,row[11]),cFixedA:row[12],cSmooth:row[10]};
    const state={settings,preset:row[0],points:mode===1?[[0,1.5],[travel*row[3]/100,row[1]],[travel,row[2]]]:Array.from({length:101},(_,i)=>[travel*i/100,(row[2]+(row[3]-row[2])*(i/100)**row[5])/N]),bitePercent:row.slice(6,8)};
    const opts={id,name:row[0],xmin:min,feel,bite:min>0,fade:min===0};
    const out=candidate76(mode,state,opts);

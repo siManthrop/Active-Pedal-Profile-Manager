@@ -1,6 +1,6 @@
 # Licensing by component
 
-Active Pedal Profile Manager 1.0.2 · © 2026 siManthrop
+Active Pedal Profile Manager 1.0.3 · © 2026 siManthrop
 
 ## Software · MIT
 
@@ -12,7 +12,7 @@ siManthrop licenses the following original contributions under [Creative Commons
 
 - The original report in [VALIDATION.md](VALIDATION.md).
 - The project text under **P-Active · validation record** and **Native export evidence** in the Evidence tab.
-- The project's wording and arrangement of the **Validation** checklist and the project compilation **P-Active brake · 6 sweeps · v15 raw**, including its 13 aggregate rows. The values are internal readings. They have no external force calibration.
+- The project's wording and arrangement of the **Validation** checklist.
 
 [Full license text](licenses/CC-BY-SA-4.0.txt) · [Legal code](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)
 
@@ -20,7 +20,7 @@ Give credit, link to the license, keep supplied notices and identify changes whe
 
 Suggested credit for unchanged project evidence
 
-> siManthrop, [Active Pedal Profile Manager 1.0.2](https://github.com/siManthrop/Active-Pedal-Profile-Manager/tree/v1.0.2), project evidence, © 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+> siManthrop, [Active Pedal Profile Manager 1.0.3](https://github.com/siManthrop/Active-Pedal-Profile-Manager/tree/v1.0.3), project evidence, © 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Other material
 
