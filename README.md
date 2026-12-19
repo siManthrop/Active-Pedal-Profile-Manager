@@ -1,0 +1,44 @@
+# Active Pedal Profile Manager
+
+Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a single HTML file in your browser, edit the force curve and save a native profile for manual import in SimPro Manager.
+
+**[Download v1.0.1 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.1/Active-Pedal-Profile-Manager-v1.0.1.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.1) · [Deutsche Anleitung](README.de.md)
+
+The editor runs offline. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
+
+> [!IMPORTANT]
+> **Save any pending SimPro edits before importing.** During testing, importing an inactive copy discarded unsaved edits on the selected profile. Check the active role after importing. Brake files use **Force** mapping even if your current setup uses Position.
+
+## First profile
+
+1. Extract the release ZIP and open `Active-Pedal-Profile-Manager.html` in a desktop browser.
+2. Select **Brake**, **Throttle** or **Clutch**. Choose a vehicle class or pedal type and review the force curve.
+3. Check the force and travel settings against your own setup. X-Min reserves part of the stroke. For example, a 60 mm stroke and 25% X-Min leave 45 mm for the working curve.
+4. Select **Export SimPro Profile**. For throttle or clutch, review the acknowledgement in the export section first. Keep the native file without a file extension. JSON and CSV downloads are for settings and research.
+5. Back up your existing settings, import the new file manually in SimPro and check the role, mapping, limits, curve and effects before activation.
+
+## What you can edit
+
+| Workspace | Features |
+| --- | --- |
+| Brake | 41 vehicle classes, automatic eight-point curves, force cap, travel scaling, optional G-force model and seven native effect groups |
+| Throttle | Four models, static press curve, separate research preview for return and damping |
+| Clutch | Four models, peak and falling force, optional fixed bite feedback |
+| Effect library | Frequency and strength models for exploration, kept separate from native profile export |
+| Evidence & tests | Source tables, assumptions, aggregate observations and a local measurement CSV viewer |
+
+Use **Save / load my settings** to keep editor settings across sessions. The editor does not automatically read your existing SimPro profiles. It never activates a profile or commands the pedal.
+
+## What was tested
+
+Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.1 reproduced the three returned profiles offline after accounting for the new profile IDs. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
+
+Vehicle targets include estimates. Physical force, travel and effect strength depend on your setup. The software ceilings of 180 kgf and 73.67 mm are not verified operating limits. No test profile was activated in the file round-trip tests.
+
+## Development
+
+The HTML is the application source and the distributable. No build step or package installation is required. Run `node tests/verify.cjs` from the repository root to check deterministic offline exports. The test suite uses Node.js built-ins and was run on Node.js 24.
+
+For bug reports, include the application version, SimPro version, browser, pedal role, settings needed to reproduce the issue, and expected and observed behavior. Remove personal data, profile IDs and hardware identifiers before posting.
+
+Independent community project by **siManthrop**. Unaffiliated with SIMAGIC. SimPro Manager and the pedal firmware are distributed separately by their vendor.

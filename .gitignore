@@ -1,0 +1,13 @@
+# Local settings, measurement files and exported profiles
+Active_Pedal_settings*.json
+*_research.json
+*.csv
+*.tsv
+*.preset
+*.bin
+*.return
+*.zip
+local/
+private/
+.DS_Store
+Thumbs.db

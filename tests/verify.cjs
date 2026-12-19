@@ -1,0 +1,33 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const html=fs.readFileSync(process.argv[2]||'Active-Pedal-Profile-Manager.html','utf8');
+const scripts=Array.from(html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g),m=>m[1]);
+assert.equal(scripts.length,5);
+assert.doesNotMatch(html,/\bREG7[67]\b|native76Table|factory(?:Table|Profile|CSV|Filters)77|PActive_factory_comparison|\d{4}_[^"\s]+_set\.bin/i);
+assert.ok(html.includes('id="evidencePage"'));
+assert.ok(scripts[4].includes('const enc76='));
+assert.ok(scripts[4].includes('function readFeel85'));
+for(const i of [1,2,4])new vm.Script(scripts[i]);
+const E=JSON.parse(scripts[3]),DATA=JSON.parse(scripts[0]);
+const ctx=vm.createContext({TextEncoder,TextDecoder,crypto:crypto.webcrypto,DATA,E,assert});
+const run=s=>vm.runInContext(s,ctx);
+run(scripts[1]);
+const s=scripts[4];
+run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
+run('const N=9.80665;'+s.slice(s.indexOf('function parseMeasurement77'),s.indexOf("$('measurement77').addEventListener")));
+const dir=process.argv[3];
+if(dir)fs.mkdirSync(dir,{recursive:true});
+const golden=JSON.parse(fs.readFileSync('tests/expected.json','utf8'));
+let count=0;
+ctx.save=(bytes,expected)=>{
+ const file=String(++count);
+ assert.equal(bytes.at(-1),10);
+ const digest=crypto.createHash('sha256').update(bytes).digest('hex');
+ assert.equal(digest,golden[count-1],'Changed native bytes for case '+count);
+ if(dir){fs.writeFileSync(dir+'/'+file+'.bin',bytes);fs.writeFileSync(dir+'/'+file+'.json',JSON.stringify(expected))}
+};
+run(fs.readFileSync('tests/cases.js','utf8'));
+assert.equal(count,100);
+run(fs.readFileSync('tests/single.js','utf8'));
+assert.equal(count,157);
+console.log('PASS 157 exports across brake, clutch and throttle. Checked caps, X-Min, names and measurement input.');
