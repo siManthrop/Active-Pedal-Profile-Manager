@@ -31,3 +31,41 @@ assert.equal(count,100);
 run(fs.readFileSync('tests/single.js','utf8'));
 assert.equal(count,157);
 console.log('PASS 157 exports across brake, clutch and throttle. Checked caps, X-Min, names and measurement input.');
+// Exercise the same selection and CSV handlers used in the Evidence tab.
+assert.ok(html.includes(fs.readFileSync('LICENSE','utf8').trim()));
+assert.ok(html.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
+assert.ok(html.includes('https://doi.org/10.3390/machines12020135'));
+assert.ok(html.includes('https://doi.org/10.3390/wevj17020109'));
+const elements={evidenceType:{addEventListener(name,fn){this[name]=fn}},datasetRights:{}};
+let clickCSV,downloaded;
+const evidenceCtx=vm.createContext({
+ E:JSON.parse(scripts[3]), $:id=>elements[id],choice(){elements.evidenceType.value='Throttle points'},
+ table(){},resetButton(id,fn){assert.equal(id,'evidenceCSV');clickCSV=fn},
+ dl(name,content,type){assert.equal(type,'text/csv');downloaded=content}
+});
+const start=s.indexOf("E['P-Active brake · 6 sweeps · v15 raw']=");
+const end=s.indexOf('// Native pedal role controls',start);
+assert.ok(start>0&&end>start);
+vm.runInContext('const rows=k=>E[k].slice(1);\n'+s.match(/^function csv\(.*$/m)[0]+'\n'+s.slice(start,end),evidenceCtx);
+assert.equal(Object.keys(evidenceCtx.E).length,16);
+for(const [key,dataset] of Object.entries(evidenceCtx.E)){
+ const own=['Validation','P-Active brake · 6 sweeps · v15 raw'].includes(key);
+ elements.evidenceType.value=key;elements.evidenceType.change();downloaded=null;clickCSV();
+ assert.equal(elements.datasetRights.textContent.includes('CC BY-SA 4.0'),own,key);
+ const lines=downloaded.split('\r\n');
+ assert.equal(lines.length,dataset.length,key);
+ for(const [i,row] of dataset.entries()){
+  const prefix=row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')+',';
+  assert.ok(lines[i].startsWith(prefix),key);
+  const suffix=lines[i].slice(prefix.length);
+  assert.match(suffix,/^"(?:[^"]|"")*","(?:[^"]|"")*","(?:[^"]|"")*"$/);
+  if(!i)continue;
+  assert.equal(suffix.includes('CC BY-SA 4.0'),own,key);
+  if(own)assert.ok(suffix.includes('siManthrop'));
+  if(suffix.includes('E-E12'))assert.ok(suffix.includes('CC BY 4.0')&&suffix.includes('Chunrong He'));
+  if(key==='Clutch points')assert.ok(suffix.includes('E-T01'));
+  if(key==='Brake low load')assert.ok(suffix.includes('E-T02'));
+  if(key==='Throttle points')assert.ok(suffix.includes('E-'+({M:'T01',N:'T02',R:'T03'})[row[1]]));
+ }
+}
+console.log('PASS license scope, selection and CSV credits across all 16 Evidence tables.');

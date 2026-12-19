@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software and credit the original sources for any data you use. See EVIDENCE-LICENSE.md."
+title: "Active Pedal Profile Manager"
+type: software
+authors:
+  - name: "siManthrop"
+version: "1.0.2"
+date-released: 2026-12-19
+repository-code: "https://github.com/siManthrop/Active-Pedal-Profile-Manager"
+url: "https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.2"

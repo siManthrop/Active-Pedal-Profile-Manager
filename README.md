@@ -2,7 +2,7 @@
 
 Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a single HTML file in your browser, edit the force curve and save a native profile for manual import in SimPro Manager.
 
-**[Download v1.0.1 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.1/Active-Pedal-Profile-Manager-v1.0.1.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.1) · [Deutsche Anleitung](README.de.md)
+**[Download v1.0.2 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.2/Active-Pedal-Profile-Manager-v1.0.2.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.2) · [Deutsche Anleitung](README.de.md)
 
 The editor runs offline. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
@@ -31,7 +31,7 @@ Use **Save / load my settings** to keep editor settings across sessions. The edi
 
 ## What was tested
 
-Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.1 reproduced the three returned profiles offline after accounting for the new profile IDs. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
+Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.2 reproduced the three returned profiles offline after accounting for the new profile IDs. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
 
 Vehicle targets include estimates. Physical force, travel and effect strength depend on your setup. The software ceilings of 180 kgf and 73.67 mm are not verified operating limits. No test profile was activated in the file round-trip tests.
 
@@ -42,3 +42,11 @@ The HTML is the application source and the distributable. No build step or packa
 For bug reports, include the application version, SimPro version, browser, pedal role, settings needed to reproduce the issue, and expected and observed behavior. Remove personal data, profile IDs and hardware identifiers before posting.
 
 Independent community project by **siManthrop**. Unaffiliated with SIMAGIC. SimPro Manager and the pedal firmware are distributed separately by their vendor.
+
+## Licenses and attribution
+
+- The original software and software documentation are available under the [MIT License](LICENSE).
+- Project validation reports, the validation checklist and the six-sweep brake compilation are covered by [CC BY-SA 4.0 within the listed scope](EVIDENCE-LICENSE.md).
+- Other embedded data, digitized curves and third-party material have separate terms. See [source credits](THIRD-PARTY-NOTICES.md). The combined HTML includes these notices in **Evidence & tests**.
+
+Version 1.0.2 adds three trailing columns for sources, credits and reuse terms to Evidence table CSV downloads. Native SimPro exports, curve CSV files and saved settings keep their existing formats.

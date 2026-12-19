@@ -2,7 +2,7 @@
 
 Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Active**. Die englischsprachige Anwendung läuft lokal im Browser. Du brauchst weder eine Installation noch SimHub oder eine aktive Verbindung zum Pedal.
 
-**[Version 1.0.1 herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.1/Active-Pedal-Profile-Manager-v1.0.1.zip)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
+**[Version 1.0.2 herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.2/Active-Pedal-Profile-Manager-v1.0.2.zip)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
 
 > [!IMPORTANT]
 > **Speichere offene Änderungen in SimPro vor dem Import.** Im Test verwarf SimPro den ungespeicherten Arbeitsstand sogar beim Import einer inaktiven Kopie. Prüfe danach die aktive Pedalrolle. Bremsprofile verwenden die Ausgabe **Kraft**, auch wenn du bisher Position eingestellt hast.
@@ -26,8 +26,16 @@ Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Acti
 
 ## Prüfstand und Grenzen
 
-Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.1 reproduziert die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. 157 weitere Dateitests stimmen bytegenau mit dem Vorgänger überein.
+Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.2 reproduziert die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. 157 weitere Dateitests stimmen bytegenau mit dem Vorgänger überein.
 
 Die Fahrzeugziele enthalten Schätzwerte. Die Softwaregrenzen 180 kgf und 73,67 mm sind keine bestätigten Betriebsgrenzen für deinen Aufbau. Die mechanische Wirkung der Testprofile wurde nicht geprüft.
 
 Bitte entferne persönliche Daten sowie Geräte- und Profilkennungen aus Fehlerberichten. Unabhängiges Community-Projekt von **siManthrop** ohne Verbindung zu SIMAGIC.
+
+## Lizenzen und Quellen
+
+- Für den eigenen Programmcode und die Softwareanleitung gilt die [MIT-Lizenz](LICENSE).
+- Für die eigenen Prüfberichte, den Prüfplan und die Zusammenstellung aus sechs Bremsdurchläufen gilt [CC BY-SA 4.0 im beschriebenen Umfang](EVIDENCE-LICENSE.md).
+- Weitere eingebettete Daten, digitalisierte Kurven und fremde Inhalte unterliegen eigenen Bedingungen. Die [Quellenhinweise](THIRD-PARTY-NOTICES.md) sind auch unter **Evidence & tests** in der HTML-Datei enthalten.
+
+Ab Version 1.0.2 enthalten die Tabellen-CSV im Evidence-Bereich drei zusätzliche Spalten für Quelle, Urheberangabe und Nutzungsbedingungen. Die Formate für SimPro-Profile, Kurven-CSV und gespeicherte Einstellungen bleiben unverändert.
