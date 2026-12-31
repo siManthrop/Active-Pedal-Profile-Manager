@@ -1,6 +1,6 @@
 # Active Pedal Profile Manager
 
-Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Active**. Die englischsprachige Anwendung läuft lokal im Browser. Du brauchst weder eine Installation noch SimHub oder eine aktive Verbindung zum Pedal.
+Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Active**. Die englischsprachige Anwendung läuft lokal im Browser. Du brauchst weder eine Installation noch SimHub oder eine aktive Verbindung zum Pedal. **Check for updates** fragt bei GitHub nach der neuesten Version, auf Klick oder, wenn du es einschaltest, bei jedem Öffnen.
 
 **[Neueste Version herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/latest)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
 

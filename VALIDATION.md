@@ -66,7 +66,7 @@ The browser sweep covered 41 brake classes, four throttle models, four clutch mo
 
 - The editor does not test or guarantee compatibility with other SimPro versions, different devices or every possible combination of settings.
 - Apart from the manual check described above, no test file was activated. The model does not establish physical operating limits. Research curves, damping and vibration targets require independent interpretation.
-- The CSV viewer reads local files. The application has no telemetry service. Links to references open external websites when selected.
+- The CSV viewer reads local files. The application has no telemetry service. The optional update check sends one request to the GitHub API, which sees the IP address like any website. Links to references open external websites when selected.
 - Save pending edits before importing. A temporary role change was observed while restoring the working profile after import testing. Recheck the selected role and output mapping before use.
 
 ## Rights and distribution checks

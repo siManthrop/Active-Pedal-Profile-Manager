@@ -10,6 +10,7 @@ New on the Brake page, based on measurements with one P-Active brake:
 - **Damping:** the page shows the resistance while pressing and releasing at a chosen pedal speed. **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 have no measurable effect.
 - **Output deadzone:** enter in kgf how much pedal force is needed before the brake output starts. Default 2.7 kgf. Readouts show the empty travel before braking, the travel where it ends and the point of 100% output. The file stores whole percentages of Y-Max.
 - Notices appear when a setting exceeds the force cap or has no effect. The export review repeats the friction notices and the deadzone.
+- **Check for updates** compares the app with the latest release on GitHub, on click or, if turned on, when the app opens. The app never downloads or installs anything itself.
 - Help texts describe measured behavior. The Evidence tab lists the measurements and their limits.
 
 Fixed:

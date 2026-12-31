@@ -21,6 +21,12 @@ assert.ok(html.includes('id="confirmDialog"'));
 assert.equal((html.match(/id="confirmDialog"/g)||[]).length,1);
 assert.doesNotMatch(html,/tnAck|cnAck|TestBench|v15 raw/i);
 console.log('PASS X-Min conversion and limits, shared dialog and distribution checks.');
+// Update check: version comparison, one allowed address, version shown everywhere.
+for(const [tag,current,newer] of [['v1.1.0','1.1.0',false],['v1.0.3','1.1.0',false],['v1.1.1','1.1.0',true],['v1.10.0','1.9.9',true],['v2.0','1.9.9',true],['v1.1','1.1.0',false]])assert.equal(run(`isNewerRelease('${tag}','${current}')`),newer);
+for(const bad of ['','latest','v1','v1.1.0-beta','1.1.0/../x'])assert.throws(()=>run(`isNewerRelease('${bad}')`));
+assert.ok(html.includes('<title>Active Pedal Profile Manager '+run('APP_VERSION')+' '));
+assert.deepEqual(html.match(/connect-src [^;]*/g),['connect-src https://api.github.com/repos/siManthrop/Active-Pedal-Profile-Manager/releases/latest']);
+console.log('PASS update check.');
 // Friction model against rounded recordings: [maximum force, curve force, setting, measured change or force].
 assert.equal(run("frictionBranches(40,{friction:'Off',pressFriction:50,releaseFriction:50},90).loop"),0);
 for(const [max,force,setting,add] of [[90,17.4,50,36],[90,17.4,100,71],[90,59,50,36],[90,59,100,71],[101,31.2,10,8.3],[101,35.2,10,8.6],[101,17.4,25,19.8],[101,31.2,25,19.3],[101,12.1,50,39],[35,10.3,10,2.9],[35,17.5,10,3.1]]){
