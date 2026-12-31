@@ -2,7 +2,9 @@
 
 Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Active**. Die englischsprachige Anwendung läuft lokal im Browser. Du brauchst weder eine Installation noch SimHub oder eine aktive Verbindung zum Pedal.
 
-**[Version 1.1.0 herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.1.0/Active-Pedal-Profile-Manager-v1.1.0.zip)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
+**[Neueste Version herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/latest)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
+
+> Version 1.1.0 ist in Vorbereitung. Bis zur Veröffentlichung ist der Download Version 1.0.3, noch ohne die unten beschriebenen Funktionen für Hysterese, Dämpfung und Deadzone.
 
 > [!IMPORTANT]
 > **Speichere offene Änderungen in SimPro vor dem Import.** Im Test verwarf SimPro den ungespeicherten Arbeitsstand sogar beim Import einer inaktiven Kopie. Prüfe danach die aktive Pedalrolle. Bremsprofile verwenden die Ausgabe **Kraft**, auch wenn du bisher Position eingestellt hast.

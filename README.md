@@ -2,7 +2,9 @@
 
 Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a single HTML file in your browser, edit the force curve and save a native profile for manual import in SimPro Manager.
 
-**[Download v1.1.0 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.1.0/Active-Pedal-Profile-Manager-v1.1.0.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.1.0) · [Deutsche Anleitung](README.de.md)
+**[Download the latest release for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/latest)** · [Deutsche Anleitung](README.de.md)
+
+> Version 1.1.0 is in preparation. Until it is released, the download is version 1.0.3 and does not include the hysteresis, damping and deadzone functions described below.
 
 The editor runs offline. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
