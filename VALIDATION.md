@@ -1,8 +1,8 @@
-# Validation of version 1.0.3
+# Validation of version 1.1.0
 
 ## Distribution check
 
-The public distribution excludes original profiles, internal measurements and private test material. The native encoder retains the required role-specific field definitions. The 157 expected file hashes remain unchanged.
+The public distribution excludes original profiles, raw recordings and private test material. The native encoder retains the required role-specific field definitions. The 157 expected file hashes remain unchanged.
 
 ## Native file exchange
 
@@ -22,9 +22,39 @@ Version 1.0.3 builds the native envelope from typed field definitions in the HTM
 
 Run `node tests/verify.cjs` from the repository root with Node.js 24. No network access, external packages, device or SimPro installation are required. The tests use a fixed synthetic ID and compare exported bytes with reference hashes. The suite includes 82 class and compensation scenarios, two brake limit cases, eight throttle and eight clutch cases, one baseline and 56 single-field variations. It also checks rejection of invalid entries.
 
-Separate local checks decoded 157 profiles with the installed version's schema, covering 1,256 control points. The 56 variations covered 39 effect values, seven enable flags, eight mechanical settings and two axis maxima. No new live import was performed for this release.
+For version 1.0.3, separate local checks decoded 157 profiles with the installed version's schema, covering 1,256 control points. The 56 variations covered 39 effect values, seven enable flags, eight mechanical settings and two axis maxima.
+
+## Pedal feel measurements
+
+Recorded with one P-Active brake, SimPro 3.2.7 and firmware V1.0.19. The first series on 26 December 2026 used 90 kgf maximum force and Position mapping with one recording per setting. The second series on 31 December 2026 used 101 kgf maximum force, 5.1 kgf minimum force and equal press and release friction, with two slow presses per setting. A third short run on the same day used 35 kgf maximum force with friction 0 and 10, two slow presses each. All used the internal force and travel sensors at about 960 samples per second. Force assumes about 100 sensor counts per kgf, derived from the SimPro force curve (±5%) and not checked with a separate load cell.
+
+| Setting | Result | Model |
+| --- | --- | --- |
+| Friction Press 0 / 50 / 100 at 90 kgf | 0 / +36 / +71 kgf while pressing, constant over travel | +0.79% of maximum force per step |
+| Friction Release 0 / 10 / 50 / 100 at 90 kgf | 0 / −7 kgf / about half / about half of the curve force while releasing | −0.79% of maximum force per step, at most half of the curve force |
+| Friction 3 / 10 / 25 / 50 at 101 kgf, pressing | +3 / +8 / +20 / +39 kgf | Same model |
+| Friction 3 / 10 / 25 at 101 kgf, loop width | 5 / 16 / up to 35 kgf | Same model |
+| Friction 10 at 35 kgf, press and release | about +3.0 / −3.0 kgf, loop width 6.1 kgf | Same model (2.8 kgf each) |
+| Damping Press 0 / 25 / 50 / 75 / 100 at 90 kgf | 1.2 / 5.8 / 11.1 / 16.5 / 21.9 kgf at one mechanical stroke per second, pressing only | 0.26 kgf per step, at least 1.2 kgf |
+| Damping Release 0 / 50 / 100 at 90 kgf | 1.2 / 13.9 / 27.7 kgf at one mechanical stroke per second, releasing only | Same model |
+| Damping 0 / 5 / 10 / 15 at 101 kgf, press and release equal | 1.4 / 1.4 / 2.7 / 3.9 kgf at one mechanical stroke per second, both directions | Same model |
+| Damping Release 0 / 50 / 100 | ≤125 / 466 / 928 ms free return from 90 to 10% | +9.3 ms per step |
+
+The change per step was about 0.71 kgf at 90 kgf and 0.80 kgf at 101 kgf, the same share of maximum force. At 35 kgf it was about 0.30 kgf, or 0.86% of maximum force, which is about 9% above the model and close to the force uncertainty.
+
+Damping values are fits of force against travel, speed and acceleration, with one mechanical stroke taken as 73.67 mm. The damping run at 101 kgf used friction 3 and five brisk or fast presses per setting. The model agrees with all settings within about 20%. At 50 and above, resistance per speed varied between about 9 and 14 kgf (setting 50) and between 18 and 28 kgf (setting 100) and tended to be lower during the fastest presses. The two series show no change with maximum force, but 90 and 101 kgf are too close to exclude it. Free return time was measured only at 90 kgf and full stroke, and a softer curve may return more slowly.
+
+Untested: friction at maximum forces outside 35 to 101 kgf, damping below 90 kgf maximum force, and all of these settings on throttle or clutch. The Node.js suite checks the friction and damping models against rounded values from these recordings.
+
+## Output deadzone
+
+A SimPro export with a deadzone stores it as `limit_min_y` in the force output mapping (field 41, key 3), in percent. Recordings with 3% at 34.4 kgf and with 2% and 3% at about 80 kgf show output starting at that share of the maximum force of the profile, above its minimum force, and rising linearly to 100% at maximum force. This also held when the mapping block named 90 kgf as its maximum. Profiles created by SimPro name the same maximum force in both blocks, so exports now do too. The output follows the real pedal force including friction. In the friction run at 101 kgf, the force dropped by up to 25 kgf at the turning point without pedal movement, which the chart shows as vertical edges. Only whole percentages were checked. On 31 December 2026 the import of a new brake profile into SimPro and its feel at the pedal were checked by hand and found good. This was not an instrumented measurement.
+
+The tests compare brake files with the 1.0.3 hashes after restoring the old output mapping, which shows that nothing else changed.
 
 ## Browser checks
+
+Version 1.1.0 was opened in Google Chrome at 390 and 1440 CSS pixels. The checks covered all 41 brake classes, the hysteresis target, damping targets, output deadzone, their notices, loading and saving settings, the export review and page width. No script errors occurred. The checks below were run for 1.0.3 and not repeated.
 
 The offline app ran in Microsoft Edge at 390, 780, 900, 1024 and 1440 CSS pixels. All five tabs opened. The checks covered chart placement and page width, three review dialogs, names and dates, long names on compact screens, invalid inputs, Cancel, Escape and confirmed downloads. All three downloaded files were decoded with the installed SimPro schema. At 60 mm full stroke and 15 mm X-Min the normalized start was 25% for every role. The selected brake curve ended at 43 mm. The longer throttle and clutch curves were limited to 60 mm.
 
@@ -35,7 +65,7 @@ The browser sweep covered 41 brake classes, four throttle models, four clutch mo
 ## Scope
 
 - The editor does not test or guarantee compatibility with other SimPro versions, different devices or every possible combination of settings.
-- No test file was activated. The model does not establish physical operating limits. Research curves, damping and vibration targets require independent interpretation.
+- Apart from the manual check described above, no test file was activated. The model does not establish physical operating limits. Research curves, damping and vibration targets require independent interpretation.
 - The CSV viewer reads local files. The application has no telemetry service. Links to references open external websites when selected.
 - Save pending edits before importing. A temporary role change was observed while restoring the working profile after import testing. Recheck the selected role and output mapping before use.
 

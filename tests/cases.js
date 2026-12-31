@@ -2,7 +2,7 @@ const id='2026121912345600000';
 function brake(c,settings={}){
  const r=calculate(c,{...DEFAULTS,sim:'AC',customName:'Bremse Ä',...settings});
  const bytes=exportProfile(r,id);
- save(bytes,{mode:2,id,name:r.name,points:r.points.map(p=>[p.x,p.y]),force:r.force,min:r.s.xMin85||0,max:(r.s.xMin85||0)+r.xmax,feel:r.vals,effects:r.effects,fx:r.fx});
+ save(bytes,{mode:2,id,name:r.name,points:r.points.map(p=>[p.x,p.y]),force:r.force,deadzone:r.deadzone,min:r.s.xMin85||0,max:(r.s.xMin85||0)+r.xmax,feel:r.vals,effects:r.effects,fx:r.fx});
  return r;
 }
 for(const c of DATA.classes)for(const gOn of [true,false])brake(c,{gOn});
@@ -26,6 +26,17 @@ for(const mode of [1,3]){
   }
  }
 }
+for(const val of [NaN,-1,60])assert.ok(calculate(DATA.classes[0],{...DEFAULTS,deadzoneKg:val}).errors.length);
+// Same field order as a SimPro export with a deadzone. SimPro omits a zero.
+for(const [cap,kg,percent] of [[180,2.7,8],[20,2.7,14],[20,0,0],[20,.05,0]]){
+ const r=calculate(DATA.classes[0],{...DEFAULTS,cap,deadzoneKg:kg,gOn:false});
+ assert.equal(r.deadzone,percent);assert.ok(Math.abs(deadzoneForce(r.force,r.deadzone)-kg)<=r.force/200+1e-9);
+}
+for(const deadzone of [0,3]){
+ const r=calculate(DATA.classes[0],{...DEFAULTS,deadzoneKg:deadzone}),m=pbFields(exportProfile(r,id).slice(0,-1)).filter(f=>f.f===41).map(f=>pbFields(f.v)).find(f=>pbGet(f,1)===3);
+ assert.equal(pbFields(pbGet(m,2)).map(f=>f.f).join(),deadzone?'3,4,5,7,8,9':'3,4,5,7,9');
+}
+assert.ok(Math.abs(deadzoneForce(34.4,3)-1)<=.1);
 for(const val of [NaN,-1,100,101])assert.ok(calculate(DATA.classes[0],{...DEFAULTS,xMin85:val}).errors.length);
 assert.throws(()=>brake(DATA.classes[0],{cap:181}));
 assert.throws(()=>nativePosition85(20,49,60));

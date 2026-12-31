@@ -2,7 +2,7 @@
 
 Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Active**. Die englischsprachige Anwendung läuft lokal im Browser. Du brauchst weder eine Installation noch SimHub oder eine aktive Verbindung zum Pedal.
 
-**[Version 1.0.3 herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.3/Active-Pedal-Profile-Manager-v1.0.3.zip)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
+**[Version 1.1.0 herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.1.0/Active-Pedal-Profile-Manager-v1.1.0.zip)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
 
 > [!IMPORTANT]
 > **Speichere offene Änderungen in SimPro vor dem Import.** Im Test verwarf SimPro den ungespeicherten Arbeitsstand sogar beim Import einer inaktiven Kopie. Prüfe danach die aktive Pedalrolle. Bremsprofile verwenden die Ausgabe **Kraft**, auch wenn du bisher Position eingestellt hast.
@@ -28,9 +28,21 @@ Auf großen Bildschirmen steht das Diagramm links, die Einstellungen stehen rech
 
 Erscheint bei der G-Kompensation **STOP**, würde die Kraft in einem Teil der Kurve wieder abnehmen. Prüfe unter **Advanced · G-force compensation** Masse und Exponent oder schalte die Kompensation aus. Das kann bei F1 2010-2025 mit den Standardwerten auftreten.
 
+## Hysterese, Dämpfung und Deadzone
+
+> **Umstieg von 1.0.3 oder älter?** Exportiere deine Bremsprofile neu. Ältere Bremsdateien enthalten eine versteckte Deadzone von 15 % von Y-Max.
+
+**Damping & Friction** zeigt auf der Bremsseite den geschätzten Kraftunterschied zwischen Treten und Lösen. Das Diagramm zeichnet ihn als Schleife. Gib eine Zielbreite in kgf ein und wähle **Set friction from target**, um die Friction-Werte zu setzen. **Release only** lässt die Tretkraft auf der exportierten Kurve. Press Friction kommt zu Y-Max hinzu.
+
+Die Dämpfung funktioniert genauso: Die Seite zeigt den Widerstand beim Treten und Lösen bei einer wählbaren Pedalgeschwindigkeit. **Set damping from targets** rechnet Zielkräfte in Damping-Werte um. Werte bis 4 oder 5 fühlen sich an wie 0.
+
+**Output deadzone** legt fest, ab welcher Kraft die Bremsausgabe beginnt, in kgf. Der Standardwert ist 2,7 kgf. Die Datei speichert ganze Prozent von Y-Max, deshalb zeigt die Seite die gerundete Kraft und den leeren Weg bis zum Beginn der Bremswirkung. Das Diagramm zeichnet Treten und Lösen als eigene Kurven und markiert den Bereich ohne Bremsausgabe.
+
+Ein Friction-Schritt ändert die Kraft um etwa 0,79 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
+
 ## Prüfstand und Grenzen
 
-Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.3 reproduziert die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. Für diese Version wurde kein neuer Live-Import durchgeführt. Alle 157 Dateitests stimmen bytegenau mit dem Vorgänger überein.
+Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.3 reproduzierte die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. Version 1.1.0 erzeugt in allen 157 Dateitests dieselben Bytes wie 1.0.3, abgesehen von der Ausgangszuordnung der Bremsdateien. Für diese Version wurden der Import eines Bremsprofils in SimPro und das Gefühl am Pedal von Hand geprüft.
 
 Die Fahrzeugziele enthalten Schätzwerte. Die Softwaregrenzen 180 kgf und 73,67 mm sind keine bestätigten Betriebsgrenzen für deinen Aufbau. Die mechanische Wirkung der Testprofile wurde nicht geprüft.
 

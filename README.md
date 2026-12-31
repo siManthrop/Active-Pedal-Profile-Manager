@@ -2,7 +2,7 @@
 
 Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a single HTML file in your browser, edit the force curve and save a native profile for manual import in SimPro Manager.
 
-**[Download v1.0.3 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.0.3/Active-Pedal-Profile-Manager-v1.0.3.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.0.3) · [Deutsche Anleitung](README.de.md)
+**[Download v1.1.0 for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/download/v1.1.0/Active-Pedal-Profile-Manager-v1.1.0.zip)** · [Release notes](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/tag/v1.1.0) · [Deutsche Anleitung](README.de.md)
 
 The editor runs offline. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
@@ -33,9 +33,21 @@ Use **Save / load my settings** to keep editor settings across sessions. Version
 
 If you see **STOP** because G compensation would make the curve non-monotonic, review the mass and exponent under **Advanced · G-force compensation** or turn compensation off. This can occur with the default settings for F1 2010-2025.
 
+## Hysteresis, damping and deadzone
+
+> **Coming from 1.0.3 or earlier?** Export your brake profiles again. Older brake files contain a hidden output deadzone of 15% of Y-Max.
+
+**Damping & Friction** on the Brake page shows the estimated force difference between pressing and releasing, and the chart draws it as a loop. Enter a target width in kgf and choose **Set friction from target** to fill in the friction percentages. **Release only** keeps the pressing force on the exported curve. Press friction comes on top of Y-Max.
+
+Damping works the same way: the page shows the resistance while pressing and releasing at a pedal speed you choose, and **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 feel the same as 0.
+
+**Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
+
+One friction step changes the force by about 0.79% of Y-Max. The model comes from recordings of one brake pedal at 35, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
+
 ## What was tested
 
-Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.3 reproduced the three returned profiles offline after accounting for the new profile IDs. No live import was repeated for this release. All 157 regression cases matched the preceding build byte for byte. See [validation and limits](VALIDATION.md).
+Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.3 reproduced the three returned profiles offline after accounting for the new profile IDs. Version 1.1.0 creates the same bytes as 1.0.3 in all 157 regression cases, apart from the output mapping of brake files. An import of a brake profile into SimPro and its feel at the pedal were checked by hand for this version. See [validation and limits](VALIDATION.md).
 
 Vehicle targets include estimates. Physical force, travel and effect strength depend on your setup. The software ceilings of 180 kgf and 73.67 mm are not verified operating limits. No test profile was activated in the file round-trip tests.
 

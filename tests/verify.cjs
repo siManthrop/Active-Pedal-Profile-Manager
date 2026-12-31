@@ -21,6 +21,40 @@ assert.ok(html.includes('id="confirmDialog"'));
 assert.equal((html.match(/id="confirmDialog"/g)||[]).length,1);
 assert.doesNotMatch(html,/tnAck|cnAck|TestBench|v15 raw/i);
 console.log('PASS X-Min conversion and limits, shared dialog and distribution checks.');
+// Friction model against rounded recordings: [maximum force, curve force, setting, measured change or force].
+assert.equal(run("frictionBranches(40,{friction:'Off',pressFriction:50,releaseFriction:50},90).loop"),0);
+for(const [max,force,setting,add] of [[90,17.4,50,36],[90,17.4,100,71],[90,59,50,36],[90,59,100,71],[101,31.2,10,8.3],[101,35.2,10,8.6],[101,17.4,25,19.8],[101,31.2,25,19.3],[101,12.1,50,39],[35,10.3,10,2.9],[35,17.5,10,3.1]]){
+ assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:${setting},releaseFriction:0},${max}).press`)-force-add)<=1);
+}
+for(const [max,force,setting,release] of [[90,10.5,10,5.3],[90,43.1,10,36.3],[90,81.9,10,74.6],[90,10.5,100,5.2],[90,43.1,100,21.6],[90,81.9,100,40.7],[101,31.2,10,22.4],[101,35.2,10,27.8],[101,17.4,25,7.9],[101,31.2,25,15.1],[35,10.3,10,7.3],[35,17.5,10,14.5]]){
+ assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:0,releaseFriction:${setting}},${max}).release`)-release)<=1);
+}
+for(const force of [35,80,170])for(const mode of ['Release only','Even split','Press only'])for(const target of [0,2,4,12]){
+ const h=run(`frictionForLoop(${target},${force},'${mode}')`);
+ assert.ok(h.reached&&Math.abs(h.loop-target)<=.0079*force+1e-9);
+ assert.equal(h.friction,h.pressFriction||h.releaseFriction?'On':'Off');
+ if(mode==='Release only')assert.equal(h.pressFriction,0);
+ if(mode==='Press only')assert.equal(h.releaseFriction,0);
+}
+const capped=run("frictionForLoop(60,40,'Release only')");
+assert.equal(capped.reached,false);assert.equal(capped.releaseFriction,run('releaseCeiling'));assert.equal(capped.loop,20);
+for(const bad of ["NaN,40,'Release only'","-1,40,'Release only'","4,0,'Release only'","4,40,'Other'"])assert.throws(()=>run('frictionForLoop('+bad+')'));
+console.log('PASS friction model, release limit and hysteresis targets.');
+// Damping model against recorded resistance in kgf per mechanical stroke per second: [setting, measured].
+for(const [setting,measured] of [[0,1.2],[0,1.4],[5,1.36],[10,2.7],[15,3.9],[25,5.8],[50,11.1],[50,13.9],[75,16.5],[100,21.9],[100,27.7]]){
+ assert.ok(Math.abs(run(`dampingForce(${setting},73.67)`)/measured-1)<=.2,'Damping '+setting);
+}
+for(const speed of [50,200,500])for(const target of [2,7,15]){
+ const h=run(`dampingForForce(${target},${speed})`);
+ assert.ok(h.setting===0||h.setting>=5);
+ assert.equal(h.force,run(`dampingForce(${h.setting},${speed})`));
+ assert.equal(h.reached,Math.abs(h.force-target)<=.26*speed/73.67);
+}
+assert.equal(run('dampingForForce(7,200)').setting,10);
+assert.equal(run('dampingForForce(0,200)').setting,0);assert.equal(run('dampingForForce(0,200)').reached,false);
+assert.equal(run('dampingForForce(250,200)').setting,100);assert.equal(run('dampingForForce(250,200)').reached,false);
+for(const bad of ['NaN,200','-1,200','7,0','7,NaN'])assert.throws(()=>run('dampingForForce('+bad+')'));
+console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
 run('const N=9.80665;'+s.slice(s.indexOf('function parseMeasurement77'),s.indexOf("$('measurement77').addEventListener")));
@@ -28,13 +62,38 @@ const dir=process.argv[3];
 if(dir)fs.mkdirSync(dir,{recursive:true});
 const golden=JSON.parse(fs.readFileSync('tests/expected.json','utf8'));
 let count=0;
+// Brake files differ from 1.0.3 only in the output mapping. Check it, then restore the old mapping before hashing.
+function legacyMapping(bytes,expected){
+ ctx.mapBytes=bytes;ctx.mapExpected=expected;
+ return run(`(()=>{
+  const top=pbFields(mapBytes.slice(0,-1)),key=f=>pbGet(pbFields(f.v),1),num=v=>v?new DataView(v.buffer,v.byteOffset,8).getFloat64(0,true):0;
+  const old=pbFields(nativeBase(2,mapExpected.id).slice(0,-1)).filter(f=>f.f===41);
+  for(const f of top.filter(f=>f.f===41&&[2,3].includes(key(f)))){
+   const m=pbFields(pbGet(pbFields(f.v),2)),axis=pbFields(pbGet(pbFields(pbGet(m,3)),7));
+   if(num(pbGet(axis,13))!==mapExpected.force||num(pbGet(m,8))!==(key(f)===3?mapExpected.deadzone:0))throw Error('Wrong output mapping');
+  }
+  return concat(...top.map(f=>f.f===41?old.find(o=>key(o)===key(f)).raw:f.raw),new Uint8Array([10]));
+ })()`);
+}
 ctx.save=(bytes,expected)=>{
  const file=String(++count);
  assert.equal(bytes.at(-1),10);
+ bytes=expected.mode===2?legacyMapping(bytes,expected):bytes;
  const digest=crypto.createHash('sha256').update(bytes).digest('hex');
  assert.equal(digest,golden[count-1],'Changed native bytes for case '+count);
  if(dir){fs.writeFileSync(dir+'/'+file+'.bin',bytes);fs.writeFileSync(dir+'/'+file+'.json',JSON.stringify(expected))}
 };
+for(const [settings,check] of [
+ [{friction:'Off'},o=>o.press===o.release&&o.press>0&&o.full>27.9],
+ [{friction:'On',pressFriction:2,releaseFriction:5},o=>o.press>0&&o.release>o.press&&o.full<28],
+ [{friction:'On',pressFriction:20,releaseFriction:0},o=>o.press===0&&o.release>0],
+ [{friction:'Off',deadzoneKg:0},o=>o.start===0&&o.press===0&&o.release===0]
+]){
+ ctx.outputSettings=settings;
+ const o=run("outputRange(calculate(DATA.classes.find(c=>c.name==='GT3 / LMGT3'),{...DEFAULTS,...outputSettings}))");
+ assert.ok(check(o),JSON.stringify([settings,o]));
+}
+console.log('PASS output deadzone and empty travel.');
 run(fs.readFileSync('tests/cases.js','utf8'));
 assert.equal(count,100);
 run(fs.readFileSync('tests/single.js','utf8'));

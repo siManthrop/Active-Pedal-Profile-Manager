@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0 · 2026-12-31
+
+**Re-export older brake profiles.** Brake files from version 1.0.3 and earlier contain a hidden output deadzone of 15% of Y-Max. Export them again with this version, or check the deadzone in SimPro.
+
+New on the Brake page, based on measurements with one P-Active brake:
+
+- **Hysteresis:** the chart draws slow pressing and releasing as separate curves. Readouts show the loop width, and **Set friction from target** converts a target width in kgf into friction percentages. One friction step is about 0.79% of Y-Max.
+- **Damping:** the page shows the resistance while pressing and releasing at a chosen pedal speed. **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 have no measurable effect.
+- **Output deadzone:** enter in kgf how much pedal force is needed before the brake output starts. Default 2.7 kgf. Readouts show the empty travel before braking, the travel where it ends and the point of 100% output. The file stores whole percentages of Y-Max.
+- Notices appear when a setting exceeds the force cap or has no effect. The export review repeats the friction notices and the deadzone.
+- Help texts describe measured behavior. The Evidence tab lists the measurements and their limits.
+
+Fixed:
+
+- Brake files no longer carry the hidden 15% deadzone from the file template.
+- The output mapping contains the maximum force of the profile instead of 90 kgf. The old value could make SimPro show a wrong deadzone in kgf.
+
+Class defaults, throttle files and clutch files are unchanged. Settings saved with 1.0.3 still load.
+
 ## 1.0.3 · 2026-12-19
 
 - Brake, throttle and clutch share a chart and settings layout, with stacked sections on compact screens.
