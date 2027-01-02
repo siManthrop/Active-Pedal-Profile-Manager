@@ -36,7 +36,7 @@ for(const [max,force,setting,release] of [[90,10.5,10,5.3],[90,43.1,10,36.3],[90
  assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:0,releaseFriction:${setting}},${max}).release`)-release)<=1);
 }
 // Repeat series, three slow presses per setting: [maximum force, press, release, press change, release change].
-for(const [max,press,release,add,cut] of [[64,1,1,.55,.71],[64,2,2,.95,1.01],[64,3,3,1.53,1.61],[64,5,5,2.57,2.77],[64,10,10,5.16,5.09],[64,5,0,2.55,.03],[64,0,5,.1,2.69],[101,1,1,.98,.84],[101,2,2,1.53,1.64],[101,3,3,2.5,2.3],[101,5,5,4.02,3.98]]){
+for(const [max,press,release,add,cut] of [[35,3,3,1.01,.84],[35,5,5,1.38,1.36],[35,10,10,2.8,2.8],[64,1,1,.55,.71],[64,2,2,.95,1.01],[64,3,3,1.53,1.61],[64,5,5,2.57,2.77],[64,10,10,5.16,5.09],[64,5,0,2.55,.03],[64,0,5,.1,2.69],[101,1,1,.98,.84],[101,2,2,1.53,1.64],[101,3,3,2.5,2.3],[101,5,5,4.02,3.98]]){
  const b=run(`frictionBranches(25,{friction:'On',pressFriction:${press},releaseFriction:${release}},${max})`);
  assert.ok(Math.abs(b.press-25-add)<=.25&&Math.abs(25-b.release-cut)<=.25);
 }
