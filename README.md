@@ -43,13 +43,13 @@ Damping works the same way: the page shows the resistance while pressing and rel
 
 **Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
 
-**Effect influence** at the top of the Brake page shows the ABS swing of the brake output and the extra force from press friction. Details are directly below the ABS setting under **Pedal Feedback**: how much the measured brake output swings and rises at your ABS strength. It also shows when ABS is off. 10–15 is a good starting strength.
+With ABS on, the page shows how much the measured brake output swings and rises at your ABS strength. 10–15 is a good starting strength.
 
 One friction step changes the force by about 0.8% of Y-Max. The model comes from recordings of one brake pedal at 35, 64, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
 
 ## What was tested
 
-Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.3 reproduced the three returned profiles offline after accounting for the new profile IDs. Version 1.1.1 creates the same bytes as 1.0.3 in all 157 regression cases, apart from the output mapping of brake files. An import of a brake profile into SimPro and its feel at the pedal were checked by hand for this version. See [validation and limits](VALIDATION.md).
+Three reference profiles generated during development passed actual import and re-export as inactive copies in **SimPro 3.2.7.14152**, with P-Active firmware **V1.0.19**. Version 1.0.3 reproduced the three returned profiles offline after accounting for the new profile IDs. Version 1.1.0 creates the same bytes as 1.0.3 in all 157 regression cases, apart from the output mapping of brake files. An import of a brake profile into SimPro and its feel at the pedal were checked by hand for this version. See [validation and limits](VALIDATION.md).
 
 Vehicle targets include estimates. Physical force, travel and effect strength depend on your setup. The software ceilings of 180 kgf and 73.67 mm are not verified operating limits. No test profile was activated in the file round-trip tests.
 

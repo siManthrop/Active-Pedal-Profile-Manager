@@ -26,7 +26,6 @@ for(const [tag,current,newer] of [['v1.1.0','1.1.0',false],['v1.0.3','1.1.0',fal
 for(const bad of ['','latest','v1','v1.1.0-beta','1.1.0/../x'])assert.throws(()=>run(`isNewerRelease('${bad}')`));
 assert.ok(html.includes('<title>Active Pedal Profile Manager '+run('APP_VERSION')+' '));
 assert.deepEqual(html.match(/connect-src [^;]*/g),['connect-src https://api.github.com/repos/siManthrop/Active-Pedal-Profile-Manager/releases/latest']);
-assert.doesNotMatch(html,/tone\s*\/\s*pulse/i);
 console.log('PASS update check.');
 // Friction model against rounded recordings: [maximum force, curve force, setting, measured change or force].
 assert.equal(run("frictionBranches(40,{friction:'Off',pressFriction:50,releaseFriction:50},90).loop"),0);

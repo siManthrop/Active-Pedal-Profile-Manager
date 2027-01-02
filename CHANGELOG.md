@@ -1,13 +1,5 @@
 # Changelog
 
-## 1.1.1 · 2027-01-02
-
-- **Effect influence** at the top of the Brake page shows in large type how much ABS makes the brake output swing and how much force press friction adds.
-- **ABS influence** also has a detailed readout directly below the ABS setting. It shows when ABS is off, too.
-- Removed notes about an effect option that SimPro does not have.
-
-Exported profiles are the same as with 1.1.0.
-
 ## 1.1.0 · 2027-01-02
 
 **Re-export older brake profiles.** Brake files from version 1.0.3 and earlier contain a hidden output deadzone of 15% of Y-Max. Export them again with this version, or check the deadzone in SimPro.

@@ -38,13 +38,13 @@ Die Dämpfung funktioniert genauso: Die Seite zeigt den Widerstand beim Treten u
 
 **Output deadzone** legt fest, ab welcher Kraft die Bremsausgabe beginnt, in kgf. Der Standardwert ist 2,7 kgf. Die Datei speichert ganze Prozent von Y-Max, deshalb zeigt die Seite die gerundete Kraft und den leeren Weg bis zum Beginn der Bremswirkung. Das Diagramm zeichnet Treten und Lösen als eigene Kurven und markiert den Bereich ohne Bremsausgabe.
 
-**Effect influence** ganz oben auf der Bremsseite zeigt, wie stark ABS das Bremssignal schwanken lässt und wie viel Kraft Press Friction hinzufügt. Einzelheiten stehen unter **Pedal Feedback** direkt unter der ABS-Einstellung. Dort siehst du, wie stark das gemessene Bremssignal bei deiner ABS-Stärke schwankt und ansteigt, auch wenn ABS aus ist. 10–15 ist ein guter Startwert.
+Bei eingeschaltetem ABS zeigt die Seite, wie stark das gemessene Bremssignal bei deiner ABS-Stärke schwankt und ansteigt. 10–15 ist ein guter Startwert.
 
 Ein Friction-Schritt ändert die Kraft um etwa 0,8 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 64, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
 
 ## Prüfstand und Grenzen
 
-Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.3 reproduzierte die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. Version 1.1.1 erzeugt in allen 157 Dateitests dieselben Bytes wie 1.0.3, abgesehen von der Ausgangszuordnung der Bremsdateien. Für diese Version wurden der Import eines Bremsprofils in SimPro und das Gefühl am Pedal von Hand geprüft.
+Je eine mit dem Entwicklungsstand erzeugte Datei für Bremse, Gas und Kupplung wurde in SimPro 3.2.7.14152 als inaktive Kopie importiert und wieder exportiert. Die Firmware war V1.0.19. Version 1.0.3 reproduzierte die drei Rückexporte offline bis auf die von SimPro neu vergebene Profilkennung. Version 1.1.0 erzeugt in allen 157 Dateitests dieselben Bytes wie 1.0.3, abgesehen von der Ausgangszuordnung der Bremsdateien. Für diese Version wurden der Import eines Bremsprofils in SimPro und das Gefühl am Pedal von Hand geprüft.
 
 Die Fahrzeugziele enthalten Schätzwerte. Die Softwaregrenzen 180 kgf und 73,67 mm sind keine bestätigten Betriebsgrenzen für deinen Aufbau. Die mechanische Wirkung der Testprofile wurde nicht geprüft.
 

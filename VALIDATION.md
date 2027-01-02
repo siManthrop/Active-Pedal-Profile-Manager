@@ -1,4 +1,4 @@
-# Validation of version 1.1.1
+# Validation of version 1.1.0
 
 ## Distribution check
 
@@ -74,7 +74,7 @@ The tests compare brake files with the 1.0.3 hashes after restoring the old outp
 
 ## Browser checks
 
-Version 1.1.1 was opened in Google Chrome at 390 and 1440 CSS pixels. The checks covered all 41 brake classes, the hysteresis target, damping targets, output deadzone, their notices, loading and saving settings, the export review and page width. No script errors occurred. The checks below were run for 1.0.3 and not repeated.
+Version 1.1.0 was opened in Google Chrome at 390 and 1440 CSS pixels. The checks covered all 41 brake classes, the hysteresis target, damping targets, output deadzone, their notices, loading and saving settings, the export review and page width. No script errors occurred. The checks below were run for 1.0.3 and not repeated.
 
 The offline app ran in Microsoft Edge at 390, 780, 900, 1024 and 1440 CSS pixels. All five tabs opened. The checks covered chart placement and page width, three review dialogs, names and dates, long names on compact screens, invalid inputs, Cancel, Escape and confirmed downloads. All three downloaded files were decoded with the installed SimPro schema. At 60 mm full stroke and 15 mm X-Min the normalized start was 25% for every role. The selected brake curve ended at 43 mm. The longer throttle and clutch curves were limited to 60 mm.
 
