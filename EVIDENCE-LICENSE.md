@@ -1,6 +1,6 @@
 # Licensing by component
 
-Active Pedal Profile Manager 1.1.0 · © 2026 siManthrop
+Active Pedal Profile Manager 1.1.1 · © 2026 siManthrop
 
 ## Software · MIT
 
@@ -20,7 +20,7 @@ Give credit, link to the license, keep supplied notices and identify changes whe
 
 Suggested credit for unchanged project evidence
 
-> siManthrop, [Active Pedal Profile Manager 1.1.0](https://github.com/siManthrop/Active-Pedal-Profile-Manager/tree/v1.1.0), project evidence, © 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+> siManthrop, [Active Pedal Profile Manager 1.1.1](https://github.com/siManthrop/Active-Pedal-Profile-Manager/tree/v1.1.1), project evidence, © 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Other material
 

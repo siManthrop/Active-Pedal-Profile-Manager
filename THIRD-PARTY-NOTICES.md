@@ -1,4 +1,4 @@
-# Third-party sources · Active Pedal Profile Manager 1.1.0
+# Third-party sources · Active Pedal Profile Manager 1.1.1
 
 The software and project evidence licenses apply only within [their stated scope](EVIDENCE-LICENSE.md). Source names, links and extracted measurements do not imply permission from, or endorsement by, any cited party. Treat each work under its own terms. Individual facts may be outside copyright protection.
 
