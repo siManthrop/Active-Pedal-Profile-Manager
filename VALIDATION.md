@@ -26,21 +26,24 @@ For version 1.0.3, separate local checks decoded 157 profiles with the installed
 
 ## Pedal feel measurements
 
-Recorded with one P-Active brake, SimPro 3.2.7 and firmware V1.0.19. The first series on 26 December 2026 used 90 kgf maximum force and Position mapping with one recording per setting. The second series on 31 December 2026 used 101 kgf maximum force, 5.1 kgf minimum force and equal press and release friction, with two slow presses per setting. A third short run on the same day used 35 kgf maximum force with friction 0 and 10, two slow presses each. All used the internal force and travel sensors at about 960 samples per second. Force assumes about 100 sensor counts per kgf, derived from the SimPro force curve (±5%) and not checked with a separate load cell.
+Recorded with one P-Active brake, SimPro 3.2.7 and firmware V1.0.19. The first series on 26 December 2026 used 90 kgf maximum force and Position mapping with one recording per setting. The second series on 31 December 2026 used 101 kgf maximum force, 5.1 kgf minimum force and equal press and release friction, with two slow presses per setting. A third short run on the same day used 35 kgf maximum force with friction 0 and 10, two slow presses each. A repeat series on 2 January 2027 used 64 and 101 kgf with three slow presses per setting. All used the internal force and travel sensors at about 960 samples per second. Force assumes about 100 sensor counts per kgf, derived from the SimPro force curve (±5%) and not checked with a separate load cell.
 
 | Setting | Result | Model |
 | --- | --- | --- |
-| Friction Press 0 / 50 / 100 at 90 kgf | 0 / +36 / +71 kgf while pressing, constant over travel | +0.79% of maximum force per step |
-| Friction Release 0 / 10 / 50 / 100 at 90 kgf | 0 / −7 kgf / about half / about half of the curve force while releasing | −0.79% of maximum force per step, at most half of the curve force |
+| Friction Press 0 / 50 / 100 at 90 kgf | 0 / +36 / +71 kgf while pressing, constant over travel | +0.8% of maximum force per step |
+| Friction Release 0 / 10 / 50 / 100 at 90 kgf | 0 / −7 kgf / about half / about half of the curve force while releasing | −0.8% of maximum force per step, at most half of the curve force |
 | Friction 3 / 10 / 25 / 50 at 101 kgf, pressing | +3 / +8 / +20 / +39 kgf | Same model |
 | Friction 3 / 10 / 25 at 101 kgf, loop width | 5 / 16 / up to 35 kgf | Same model |
+| Friction 0 / 1 / 2 / 3 / 5 / 10 at 64 kgf, loop width | 0.4 / 1.6 / 2.4 / 3.6 / 5.8 / 10.6 kgf | Same model, plus about 0.5 kgf without friction that is not modeled |
+| Friction 0 / 1 / 2 / 3 / 5 at 101 kgf, loop width | 0.6 / 2.2 / 3.7 / 5.3 / 8.6 kgf | Same model |
+| Friction 5 on one side only at 64 kgf | +2.6 kgf only while pressing, −2.7 kgf only while releasing | Press and release act independently |
 | Friction 10 at 35 kgf, press and release | about +3.0 / −3.0 kgf, loop width 6.1 kgf | Same model (2.8 kgf each) |
 | Damping Press 0 / 25 / 50 / 75 / 100 at 90 kgf | 1.2 / 5.8 / 11.1 / 16.5 / 21.9 kgf at one mechanical stroke per second, pressing only | 0.26 kgf per step, at least 1.2 kgf |
 | Damping Release 0 / 50 / 100 at 90 kgf | 1.2 / 13.9 / 27.7 kgf at one mechanical stroke per second, releasing only | Same model |
 | Damping 0 / 5 / 10 / 15 at 101 kgf, press and release equal | 1.4 / 1.4 / 2.7 / 3.9 kgf at one mechanical stroke per second, both directions | Same model |
 | Damping Release 0 / 50 / 100 | ≤125 / 466 / 928 ms free return from 90 to 10% | +9.3 ms per step |
 
-The change per step was about 0.71 kgf at 90 kgf and 0.80 kgf at 101 kgf, the same share of maximum force. At 35 kgf it was about 0.30 kgf, or 0.86% of maximum force, which is about 9% above the model and close to the force uncertainty.
+The change per step was about 0.71 kgf at 90 kgf and 0.80 kgf at 101 kgf, the same share of maximum force. The repeat series gave 0.80% of maximum force per step in both directions at 64 and 101 kgf, with a standard deviation of up to 0.4 kgf between presses. At 35 kgf it was about 0.30 kgf, or 0.86% of maximum force, which is about 8% above the model and close to the force uncertainty.
 
 Damping values are fits of force against travel, speed and acceleration, with one mechanical stroke taken as 73.67 mm. The damping run at 101 kgf used friction 3 and five brisk or fast presses per setting. The model agrees with all settings within about 20%. At 50 and above, resistance per speed varied between about 9 and 14 kgf (setting 50) and between 18 and 28 kgf (setting 100) and tended to be lower during the fastest presses. The two series show no change with maximum force, but 90 and 101 kgf are too close to exclude it. Free return time was measured only at 90 kgf and full stroke, and a softer curve may return more slowly.
 

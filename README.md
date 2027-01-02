@@ -4,8 +4,6 @@ Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a 
 
 **[Download the latest release for Windows](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/latest)** · [Deutsche Anleitung](README.de.md)
 
-> Version 1.1.0 is in preparation. Until it is released, the download is version 1.0.3 and does not include the hysteresis, damping and deadzone functions described below.
-
 The editor runs offline. **Check for updates** asks GitHub for the latest release when you click it, or each time the app opens if you turn that on. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
 > [!IMPORTANT]
@@ -45,7 +43,7 @@ Damping works the same way: the page shows the resistance while pressing and rel
 
 **Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
 
-One friction step changes the force by about 0.79% of Y-Max. The model comes from recordings of one brake pedal at 35, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
+One friction step changes the force by about 0.8% of Y-Max. The model comes from recordings of one brake pedal at 35, 64, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
 
 ## What was tested
 

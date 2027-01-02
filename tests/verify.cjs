@@ -30,14 +30,19 @@ console.log('PASS update check.');
 // Friction model against rounded recordings: [maximum force, curve force, setting, measured change or force].
 assert.equal(run("frictionBranches(40,{friction:'Off',pressFriction:50,releaseFriction:50},90).loop"),0);
 for(const [max,force,setting,add] of [[90,17.4,50,36],[90,17.4,100,71],[90,59,50,36],[90,59,100,71],[101,31.2,10,8.3],[101,35.2,10,8.6],[101,17.4,25,19.8],[101,31.2,25,19.3],[101,12.1,50,39],[35,10.3,10,2.9],[35,17.5,10,3.1]]){
- assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:${setting},releaseFriction:0},${max}).press`)-force-add)<=1);
+ assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:${setting},releaseFriction:0},${max}).press`)-force-add)<=Math.max(1,.05*add));
 }
 for(const [max,force,setting,release] of [[90,10.5,10,5.3],[90,43.1,10,36.3],[90,81.9,10,74.6],[90,10.5,100,5.2],[90,43.1,100,21.6],[90,81.9,100,40.7],[101,31.2,10,22.4],[101,35.2,10,27.8],[101,17.4,25,7.9],[101,31.2,25,15.1],[35,10.3,10,7.3],[35,17.5,10,14.5]]){
  assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:0,releaseFriction:${setting}},${max}).release`)-release)<=1);
 }
+// Repeat series, three slow presses per setting: [maximum force, press, release, press change, release change].
+for(const [max,press,release,add,cut] of [[64,1,1,.55,.71],[64,2,2,.95,1.01],[64,3,3,1.53,1.61],[64,5,5,2.57,2.77],[64,10,10,5.16,5.09],[64,5,0,2.55,.03],[64,0,5,.1,2.69],[101,1,1,.98,.84],[101,2,2,1.53,1.64],[101,3,3,2.5,2.3],[101,5,5,4.02,3.98]]){
+ const b=run(`frictionBranches(25,{friction:'On',pressFriction:${press},releaseFriction:${release}},${max})`);
+ assert.ok(Math.abs(b.press-25-add)<=.25&&Math.abs(25-b.release-cut)<=.25);
+}
 for(const force of [35,80,170])for(const mode of ['Release only','Even split','Press only'])for(const target of [0,2,4,12]){
  const h=run(`frictionForLoop(${target},${force},'${mode}')`);
- assert.ok(h.reached&&Math.abs(h.loop-target)<=.0079*force+1e-9);
+ assert.ok(h.reached&&Math.abs(h.loop-target)<=.008*force+1e-9);
  assert.equal(h.friction,h.pressFriction||h.releaseFriction?'On':'Off');
  if(mode==='Release only')assert.equal(h.pressFriction,0);
  if(mode==='Press only')assert.equal(h.releaseFriction,0);

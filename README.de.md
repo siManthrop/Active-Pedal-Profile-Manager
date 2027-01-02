@@ -4,8 +4,6 @@ Erstelle native SimPro-Profile für Bremse, Gas und Kupplung am **SIMAGIC P-Acti
 
 **[Neueste Version herunterladen](https://github.com/siManthrop/Active-Pedal-Profile-Manager/releases/latest)** · [English guide](README.md) · [Prüfumfang](VALIDATION.md)
 
-> Version 1.1.0 ist in Vorbereitung. Bis zur Veröffentlichung ist der Download Version 1.0.3, noch ohne die unten beschriebenen Funktionen für Hysterese, Dämpfung und Deadzone.
-
 > [!IMPORTANT]
 > **Speichere offene Änderungen in SimPro vor dem Import.** Im Test verwarf SimPro den ungespeicherten Arbeitsstand sogar beim Import einer inaktiven Kopie. Prüfe danach die aktive Pedalrolle. Bremsprofile verwenden die Ausgabe **Kraft**, auch wenn du bisher Position eingestellt hast.
 
@@ -40,7 +38,7 @@ Die Dämpfung funktioniert genauso: Die Seite zeigt den Widerstand beim Treten u
 
 **Output deadzone** legt fest, ab welcher Kraft die Bremsausgabe beginnt, in kgf. Der Standardwert ist 2,7 kgf. Die Datei speichert ganze Prozent von Y-Max, deshalb zeigt die Seite die gerundete Kraft und den leeren Weg bis zum Beginn der Bremswirkung. Das Diagramm zeichnet Treten und Lösen als eigene Kurven und markiert den Bereich ohne Bremsausgabe.
 
-Ein Friction-Schritt ändert die Kraft um etwa 0,79 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
+Ein Friction-Schritt ändert die Kraft um etwa 0,8 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 64, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
 
 ## Prüfstand und Grenzen
 
