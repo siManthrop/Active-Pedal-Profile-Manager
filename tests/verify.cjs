@@ -88,13 +88,17 @@ const at=(s,t)=>run(`exampleTravel(${s})`).find(p=>p[0]>=t-1e-9)[1];
 for(const s of [0,10,20,50])assert.ok(Math.abs(at(s,.99)-40/64)<.01);
 assert.ok(at(0,.2)>at(10,.2)&&at(10,.2)>at(20,.2)&&at(20,.2)>at(50,.2)&&at(50,1.3)>at(20,1.3));
 for(const [s,ms] of [[20,137],[30,222],[50,383],[60,462],[100,774]]){
- const p=run(`exampleTravel(${s},()=>0,2,.3,3)`);assert.ok(Math.abs(p.find(q=>q[1]<=.05)[0]*1000/ms-1)<=.16,'Example return '+s);
+ const p=run(`exampleTravel(${s},()=>0,2,.3,3)`);const i=p.findIndex(q=>q[1]<=.05),[a,b]=[p[i-1],p[i]],time=a[0]+(b[0]-a[0])*(a[1]-.05)/(a[1]-b[1]);assert.ok(Math.abs(time*1000/ms-1)<=.16,'Example return '+s);
 }
 // Friction example: easing off by 8 kgf moves the pedal only if the loop is narrower. It always returns fully.
 for(const [s,moves] of [[0,true],[3,true],[10,false],[30,false]]){
  const p=run(`exampleTravel(0,frictionFoot,3.2,0,${s})`),x=t=>p.find(q=>q[0]>=t-1e-9)[1];
  assert.equal(x(.79)-x(1.79)>.005,moves,'Ease off '+s);assert.ok(Math.abs(x(.79)-(40-.512*s)/64)<.01);assert.ok(x(3.2)<.001);
 }
+// Time to the end position: the same for 50 and 80 kgf, longer with damping. Friction changes the position instead.
+for(const [s,time] of [[0,.0103],[10,.0427],[20,.1145],[50,.3452],[100,.7356]])for(const f of [50,80])assert.ok(Math.abs(run(`timeToEnd(${s},${f}).time`)-time)<=.0002,'Time '+s);
+for(const [s,a,b] of [[0,.495,.792],[3,.471,.768],[10,.415,.712],[30,.255,.552]])for(const [f,end] of [[50,a],[80,b]]){const r=run(`timeToEnd(0,${f},${s})`);assert.ok(Math.abs(r.end-end)<.001&&r.time<=.02);}
+for(const [set,press,release] of [[[10,0],35.12,30],[[0,10],30,24.88],[[10,10],35.12,24.88]]){const r=run(`exampleBranches(30,${JSON.stringify(set)})`);assert.ok(Math.abs(r.press-press)<1e-9&&Math.abs(r.release-release)<1e-9);}
 console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
