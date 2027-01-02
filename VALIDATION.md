@@ -74,7 +74,7 @@ ABS was triggered through game telemetry while one driver held the pedal by foot
 
 A separate run at 60 kgf gave ±1.3 to 1.4, ±4.0 to 4.3 and ±6.9 to 7.3 at 20 to 50 Hz. The average output also rises by about 2 to 5 points at strength 10, 4 to 10 at 30 and 8 to 16 at 50, because ABS pushes against the foot. The app interpolates between these strengths. Strengths below 10 and frequencies below 10 Hz are estimated. Other maximum forces were not measured.
 
-These values apply to Force mapping, which all exported brake profiles use. A comparison on 2 January 2027 held about 60 kgf at 100 kgf maximum force with a straight curve, friction 3 / 3 and damping 10 / 5, one press per point:
+These values apply to Force mapping. With Position mapping the app multiplies them by the share below. A comparison on 2 January 2027 held about 60 kgf at 100 kgf maximum force with a straight curve, friction 3 / 3 and damping 10 / 5, one press per point:
 
 | Frequency | Strength | Swing, Force / Position | Change of the average, Force / Position |
 | --- | --- | --- | --- |
@@ -85,6 +85,10 @@ These values apply to Force mapping, which all exported brake profiles use. A co
 | 50 Hz | 10 / 30 / 50 | ±1.3, 4.0, 6.8 / ±0.04, 0.13, 0.22 | +2.3, +6.3, +8.9 / −0.9, −3.2, −3.8 |
 
 The force at the foot swung equally with both mappings. Softer curves, which let the pedal move more, were not measured with Position mapping.
+
+## Position mapping
+
+**Brake output follows** selects Force (default) or Position mapping. The export marks exactly one of the two as selected (field 41, key 2 or 3, subfield 5), as in the presets read from SimPro. Everything else in the file is identical, including the deadzone, which stays stored in the unused Force mapping. Recordings with Position mapping, with X-Max at 85.2% and with X-Min at 32.1%, show output equal to pedal travel between X-Min and X-Max within one raw step of 4095, reaching 100% at full travel. Switching the same selection through SimPro changed the pedal output as expected. Importing a Position file made by this app was not tested yet. A deadzone with Position mapping was not measured, so the app sets none.
 
 ## Output deadzone
 

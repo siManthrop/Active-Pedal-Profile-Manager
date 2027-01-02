@@ -7,7 +7,7 @@ Create **brake, throttle and clutch** profiles for the SIMAGIC P-Active. Open a 
 The editor runs offline. **Check for updates** asks GitHub for the latest release when you click it, or each time the app opens if you turn that on. It needs no installation, account, local server, SimHub plugin or connection to your pedal. SimPro Manager is required to use the exported files. The interface is in English.
 
 > [!IMPORTANT]
-> **Save any pending SimPro edits before importing.** During testing, importing an inactive copy discarded unsaved edits on the selected profile. Check the active role after importing. Brake files use **Force** mapping even if your current setup uses Position.
+> **Save any pending SimPro edits before importing.** During testing, importing an inactive copy discarded unsaved edits on the selected profile. Check the active role after importing. Brake files use **Force** mapping unless you choose Position, regardless of your current SimPro selection.
 
 ## First profile
 

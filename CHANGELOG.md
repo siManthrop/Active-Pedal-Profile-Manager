@@ -5,6 +5,7 @@
 - **Effect influence** at the top of the Brake page shows in large type how much ABS makes the brake output swing and how much force press friction adds.
 - **ABS influence** also has a detailed readout directly below the ABS setting. It shows when ABS is off, too.
 - **What ABS does to the brake output**, **What friction changes** and **What damping changes:** new sections on the Brake page explain the settings with example charts. They show your ABS setting in an example telemetry line, press and release friction separately, and how long the pedal keeps sinking at full force. A measured comparison shows how much less ABS reaches the game with Position mapping.
+- **Brake output follows:** choose Force (default, as before) or Position mapping for the exported brake file. Readouts for ABS, press friction and the output range follow the choice. The output deadzone only applies to Force.
 - **Damping** now takes Y-Max into account. One step is weaker at a lower Y-Max, for example 0.21 instead of 0.26 kgf per mechanical stroke per second at 64 kgf. Shown forces, **Set damping from targets** and the free return time use new measurements up to 100.
 - **Friction** was measured up to 50 at 35 and 64 kgf and confirms the model. Nothing changes there.
 - Removed notes about an effect option that SimPro does not have.

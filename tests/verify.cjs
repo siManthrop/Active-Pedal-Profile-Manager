@@ -138,7 +138,14 @@ for(const [settings,check] of [
  const o=run("outputRange(calculate(DATA.classes.find(c=>c.name==='GT3 / LMGT3'),{...DEFAULTS,...outputSettings}))");
  assert.ok(check(o),JSON.stringify([settings,o]));
 }
-console.log('PASS output deadzone and empty travel.');
+// Output mapping: Position selects group 2 instead of 3 and changes nothing else. checkShared verifies the exported selection.
+{const files=run(`(()=>{const c=DATA.classes.find(c=>c.name==='GT3 / LMGT3'),id='1234567890123456789';return ['Force','Position'].map(mapping=>exportProfile(calculate(c,{...DEFAULTS,mapping}),id));})()`);ctx.files=files;
+ const r=run(`(()=>{const chosen=g=>pbGet(pbFields(pbGet(pbFields(g.v),2)),5)??0,key=g=>pbGet(pbFields(g.v),1),top=files.map(b=>pbFields(b.slice(0,-1)));return {selected:top.map(t=>t.filter(f=>f.f===41&&chosen(f)).map(key)),other:top.map(t=>t.filter(f=>f.f!==41||![2,3].includes(key(f))).map(f=>hex(f.raw)).join()),rest:top.map(t=>t.filter(f=>f.f===41&&[2,3].includes(key(f))).map(f=>pbFields(pbGet(pbFields(f.v),2)).filter(h=>h.f!==5).map(h=>hex(h.raw)).join()).join())};})()`);
+ assert.equal(JSON.stringify(r.selected),'[[3],[2]]');assert.equal(r.other[0],r.other[1]);assert.equal(r.rest[0],r.rest[1]);
+ const o=run("(()=>{const r=calculate(DATA.classes.find(c=>c.name==='GT3 / LMGT3'),{...DEFAULTS,mapping:'Position'});return {...outputRange(r),travel:r.travel}})()");assert.ok(o.press===0&&o.release===0&&o.full===o.travel);
+ assert.ok(run("calculate(DATA.classes[0],{...DEFAULTS,mapping:'Other'}).errors.length")>0);
+ for(const [s,f,m] of [[10,20,.28],[30,20,.81],[50,20,1.4],[10,30,.11],[30,30,.34],[50,30,.59],[30,40,.2],[50,40,.34],[30,50,.13],[50,50,.22]]){const a=run(`absEffect(${s},${f},true)`);assert.ok(a.swing[0]<=m*1.05&&a.swing[1]>=m*.95,'Position swing '+[s,f,a.swing]);}}
+console.log('PASS output deadzone, empty travel and output mapping.');
 run(fs.readFileSync('tests/cases.js','utf8'));
 assert.equal(count,100);
 run(fs.readFileSync('tests/single.js','utf8'));
