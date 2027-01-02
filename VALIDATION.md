@@ -74,6 +74,18 @@ ABS was triggered through game telemetry while one driver held the pedal by foot
 
 A separate run at 60 kgf gave ±1.3 to 1.4, ±4.0 to 4.3 and ±6.9 to 7.3 at 20 to 50 Hz. The average output also rises by about 2 to 5 points at strength 10, 4 to 10 at 30 and 8 to 16 at 50, because ABS pushes against the foot. The app interpolates between these strengths. Strengths below 10 and frequencies below 10 Hz are estimated. Other maximum forces were not measured.
 
+These values apply to Force mapping, which all exported brake profiles use. A comparison on 2 January 2027 held about 60 kgf at 100 kgf maximum force with a straight curve, friction 3 / 3 and damping 10 / 5, one press per point:
+
+| Frequency | Strength | Swing, Force / Position | Change of the average, Force / Position |
+| --- | --- | --- | --- |
+| 10 Hz | 10 | ±1.7 / ±0.78 | not usable, force was still rising |
+| 20 Hz | 10 / 30 / 50 | ±1.3, 4.0, 7.0 / ±0.28, 0.81, 1.4 | +1.9, +7.0, +9.1 / −1.8, −3.3, −2.4 |
+| 30 Hz | 10 / 30 / 50 | ±1.4, 4.4, 7.5 / ±0.11, 0.34, 0.59 | +3.4, +5.4, +11.2 / −2.0, −2.2, −3.3 |
+| 40 Hz | 10 / 30 / 50 | ±1.4, 4.2, 7.0 / ±0.07, 0.20, 0.34 | +3.8, +6.2, +9.9 / −2.1, −2.2, −3.2 |
+| 50 Hz | 10 / 30 / 50 | ±1.3, 4.0, 6.8 / ±0.04, 0.13, 0.22 | +2.3, +6.3, +8.9 / −0.9, −3.2, −3.8 |
+
+The force at the foot swung equally with both mappings. Softer curves, which let the pedal move more, were not measured with Position mapping.
+
 ## Output deadzone
 
 A SimPro export with a deadzone stores it as `limit_min_y` in the force output mapping (field 41, key 3), in percent. Recordings with 3% at 34.4 kgf and with 2% and 3% at about 80 kgf show output starting at that share of the maximum force of the profile, above its minimum force, and rising linearly to 100% at maximum force. This also held when the mapping block named 90 kgf as its maximum. Profiles created by SimPro name the same maximum force in both blocks, so exports now do too. The output follows the real pedal force including friction. In the friction run at 101 kgf, the force dropped by up to 25 kgf at the turning point without pedal movement, which the chart shows as vertical edges. Only whole percentages were checked. On 31 December 2026 the import of a new brake profile into SimPro and its feel at the pedal were checked by hand and found good. This was not an instrumented measurement.
