@@ -83,6 +83,13 @@ assert.equal(run('dampingForForce(7,200,101)').setting,10);assert.equal(run('dam
 assert.equal(run('dampingForForce(0,200,90)').setting,0);assert.equal(run('dampingForForce(0,200,90)').reached,false);
 assert.equal(run('dampingForForce(250,200,90)').setting,100);assert.equal(run('dampingForForce(250,200,90)').reached,false);
 for(const bad of ['NaN,200,90','-1,200,90','7,0,90','7,NaN,90','7,200,NaN'])assert.throws(()=>run('dampingForForce('+bad+')'));
+// Damping example: same end position for every setting, later with more damping. Free return matches the recordings.
+const at=(s,t)=>run(`exampleTravel(${s})`).find(p=>p[0]>=t-1e-9)[1];
+for(const s of [0,10,20,50])assert.ok(Math.abs(at(s,.99)-40/64)<.01);
+assert.ok(at(0,.2)>at(10,.2)&&at(10,.2)>at(20,.2)&&at(20,.2)>at(50,.2)&&at(50,1.3)>at(20,1.3));
+for(const [s,ms] of [[20,137],[30,222],[50,383],[60,462],[100,774]]){
+ const p=run(`exampleTravel(${s},()=>0,2,.3,3)`);assert.ok(Math.abs(p.find(q=>q[1]<=.05)[0]*1000/ms-1)<=.16,'Example return '+s);
+}
 console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
