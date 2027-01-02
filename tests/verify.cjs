@@ -99,6 +99,11 @@ for(const [s,moves] of [[0,true],[3,true],[10,false],[30,false]]){
 for(const [s,time] of [[0,.0103],[10,.0427],[20,.1145],[50,.3452],[100,.7356]])for(const f of [50,80])assert.ok(Math.abs(run(`timeToEnd(${s},${f}).time`)-time)<=.0002,'Time '+s);
 for(const [s,a,b] of [[0,.495,.792],[3,.471,.768],[10,.415,.712],[30,.255,.552]])for(const [f,end] of [[50,a],[80,b]]){const r=run(`timeToEnd(0,${f},${s})`);assert.ok(Math.abs(r.end-end)<.001&&r.time<=.02);}
 for(const [set,press,release] of [[[10,0],35.12,30],[[0,10],30,24.88],[[10,10],35.12,24.88]]){const r=run(`exampleBranches(30,${JSON.stringify(set)})`);assert.ok(Math.abs(r.press-press)<1e-9&&Math.abs(r.release-release)<1e-9);}
+// Fast press of a real profile: ends on the press curve at constant force, sinks further with more damping, and matches the example model on a straight curve.
+{const q=s=>run(`fastPress(calculate(DATA.classes.find(c=>c.name==='GT3 / LMGT3'),{...DEFAULTS,damping:'On',pressDamp:'${s}'}))`),a=q(10),b=q(20),c=q(50);
+ assert.ok(a.sink>0&&b.sink>a.sink&&c.sink>b.sink&&a.time<b.time&&b.time<c.time&&Math.abs(a.end-c.end)<1e-9&&a.points.at(-1)[1]===a.hold);
+ const s=run(`fastPress({errors:[],vals:{damping:'On',pressDamp:50,friction:'Off'},force:101,travel:DAMP.stroke,sample:u=>({profileX:u*DAMP.stroke,final:101*u})})`);assert.ok(Math.abs(s.time-.3452)<.002,'Fast press time '+s.time);
+ assert.equal(run("fastPress(calculate(DATA.classes[0],{...DEFAULTS,damping:'Off'}))"),null);}
 console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
