@@ -26,7 +26,7 @@ For version 1.0.3, separate local checks decoded 157 profiles with the installed
 
 ## Pedal feel measurements
 
-Recorded with one P-Active brake, SimPro 3.2.7 and firmware V1.0.19. The first series on 26 December 2026 used 90 kgf maximum force and Position mapping with one recording per setting. The second series on 31 December 2026 used 101 kgf maximum force, 5.1 kgf minimum force and equal press and release friction, with two slow presses per setting. A third short run on the same day used 35 kgf maximum force with friction 0 and 10, two slow presses each. A repeat series on 2 January 2027 used 35, 64 and 101 kgf with three slow presses per setting. All used the internal force and travel sensors at about 960 samples per second. Force assumes about 100 sensor counts per kgf, derived from the SimPro force curve. All values are force as reported by the pedal and SimPro, not checked with an external scale. The repeat series covered about 3 to 19 kgf at 35 kgf, 4 to 34 kgf at 64 kgf and 8 to 48 kgf at 101 kgf maximum force.
+Recorded with one P-Active brake, pedal firmware V1.0.19 and SimPro 3.2.7.14152. Every recording contains the firmware version. The SimPro version is saved with the ABS and mapping recordings. For friction and damping it follows from the installed program and the recordings before and after. Other firmware versions may behave differently. The first series on 26 December 2026 used 90 kgf maximum force and Position mapping with one recording per setting. The second series on 31 December 2026 used 101 kgf maximum force, 5.1 kgf minimum force and equal press and release friction, with two slow presses per setting. A third short run on the same day used 35 kgf maximum force with friction 0 and 10, two slow presses each. A repeat series on 2 January 2027 used 35, 64 and 101 kgf with three slow presses per setting. All used the internal force and travel sensors at about 960 samples per second. Force assumes about 100 sensor counts per kgf, derived from the SimPro force curve. All values are force as reported by the pedal and SimPro, not checked with an external scale. The repeat series covered about 3 to 19 kgf at 35 kgf, 4 to 34 kgf at 64 kgf and 8 to 48 kgf at 101 kgf maximum force.
 
 | Setting | Result | Model |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Press friction adds a constant force on top of the curve, so slow pressing to fu
 
 ## ABS and brake output
 
-ABS was triggered through game telemetry while one driver held the pedal by foot at about 50, 70 and 80 kgf. Maximum force was 101 kgf, friction 3 / 3 and damping 10 / 5, with one recording per point. Values are the swing of the brake axis in percentage points of full output.
+Recorded with pedal firmware V1.0.19 and SimPro 3.2.7.14152. ABS was triggered through game telemetry while one driver held the pedal by foot at about 50, 70 and 80 kgf. Maximum force was 101 kgf, friction 3 / 3 and damping 10 / 5, with one recording per point. Values are the swing of the brake axis in percentage points of full output.
 
 | Strength | 50 kgf, 20–50 Hz | 70 kgf, 20–50 Hz | 80 kgf, 20–50 Hz | 10 Hz, 50 to 80 kgf |
 | --- | --- | --- | --- | --- |

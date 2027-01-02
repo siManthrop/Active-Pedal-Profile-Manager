@@ -38,7 +38,7 @@ Die Dämpfung funktioniert genauso: Die Seite zeigt den Widerstand beim Treten u
 
 **Output deadzone** legt fest, ab welcher Kraft die Bremsausgabe beginnt, in kgf. Der Standardwert ist 2,7 kgf. Die Datei speichert ganze Prozent von Y-Max, deshalb zeigt die Seite die gerundete Kraft und den leeren Weg bis zum Beginn der Bremswirkung. Das Diagramm zeichnet Treten und Lösen als eigene Kurven und markiert den Bereich ohne Bremsausgabe.
 
-**Effect influence** ganz oben auf der Bremsseite zeigt, wie stark ABS das Bremssignal schwanken lässt und wie viel Kraft Press Friction hinzufügt. Einzelheiten stehen unter **Pedal Feedback** direkt unter der ABS-Einstellung. Dort siehst du, wie stark das gemessene Bremssignal bei deiner ABS-Stärke schwankt und ansteigt, auch wenn ABS aus ist. 10–15 ist ein guter Startwert.
+**Effect influence** ganz oben auf der Bremsseite zeigt, wie stark ABS das Bremssignal schwanken lässt und wie viel Kraft Press Friction hinzufügt. Der ABS-Wert steht dort auch, wenn ABS aus ist. Einzelheiten stehen im Tab **Explanations**. Alle Pedalmessungen liefen mit einer P-Active-Bremse, Firmware **V1.0.19** und SimPro 3.2.7.14152. Andere Firmware-Versionen können sich anders verhalten. 10–15 ist ein guter Startwert.
 
 Ein Friction-Schritt ändert die Kraft um etwa 0,8 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 64, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
 

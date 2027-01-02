@@ -43,7 +43,7 @@ Damping works the same way: the page shows the resistance while pressing and rel
 
 **Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
 
-**Effect influence** at the top of the Brake page shows the ABS swing of the brake output and the extra force from press friction. Details are directly below the ABS setting under **Pedal Feedback**: how much the measured brake output swings and rises at your ABS strength. It also shows when ABS is off. 10–15 is a good starting strength.
+**Effect influence** at the top of the Brake page shows the ABS swing of the brake output and the extra force from press friction. It also shows the ABS value when ABS is off. Details are in the **Explanations** tab. All pedal measurements used one P-Active brake with firmware **V1.0.19** and SimPro 3.2.7.14152. Other firmware versions may behave differently. 10–15 is a good starting strength.
 
 One friction step changes the force by about 0.8% of Y-Max. The model comes from recordings of one brake pedal at 35, 64, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
 
