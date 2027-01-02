@@ -27,7 +27,7 @@
 <div class="dampLegend"><span><i style="background:#3fbf5f"></i>Throttle</span><span><i style="background:#da535d"></i>Brake</span><span><i style="background:#f2b632"></i>Brake while ABS is active</span><span><i style="height:0;border-top:2px dashed currentColor"></i>Your foot without ABS</span></div>
 <div class="dampCharts three"><div><h3 id="absOwnTitle"></h3><svg class="chart" id="absOwnChart" viewBox="0 0 620 330" role="img" aria-label="Example telemetry with your ABS setting"></svg><p class="muted" id="absOwnText"></p></div><div><h3 id="absHighTitle"></h3><svg class="chart" id="absHighChart" viewBox="0 0 620 330" role="img" aria-label="Example telemetry with ABS strength 50"></svg><p class="muted" id="absHighText"></p></div><div><h3 id="absPositionTitle"></h3><svg class="chart" id="absPositionChart" viewBox="0 0 620 330" role="img" aria-label="Example telemetry with ABS strength 50 and Position mapping"></svg><p class="muted" id="absPositionText"></p></div></div>
 <h3>Force or Position mapping?</h3>
-<p>Choose it under <b>Brake output follows</b>. The pedal vibrates the same under your foot either way, but with <b>Position mapping</b> much less of it reaches the game, because the pedal itself hardly moves. In return the brake output follows the <b>travel</b> instead of your foot force. Curve, friction and damping then act directly on your braking, and a pedal that still sinks also brakes later.</p>
+<p>Choose it under <b>Brake output follows</b>. The pedal vibrates the same under your foot either way, but with <b>Position mapping</b> much less of it reaches the game from 20 Hz on, because the pedal itself hardly moves. In return the brake output follows the <b>travel</b> instead of your foot force. Curve, friction and damping then act directly on your braking, and a pedal that still sinks also brakes later.</p>
 <div class="tablewrap"><table id="absMapping"></table></div>
 <p class="muted">Measured at strength 30 while holding about 60 kgf, 100 kgf Y-Max, straight curve, one press per value. With a softer curve the pedal moves more, so Position mapping would probably swing more. That was not measured.</p>
 <p class="muted">The charts show invented braking, calculated with the middle of the measured ranges, and for Position mapping with the single values measured at 60 kgf. Measured by foot on one pedal at about 100 kgf Y-Max while holding 50–80 kgf: how far the output swings, how much its average rises, and that it swings evenly at the set frequency. In a game, ABS comes and goes more irregularly.</p></section>
@@ -169,10 +169,10 @@ function frictionBranches(spring,v,maxForce){
 const forceForPress=(target,setting)=>target/(1+FEEL.step*setting);
 // ABS felt at the foot while holding 50 to 80 kgf, about 100 kgf maximum force: [strength, low, high] in percentage points of brake output.
 const ABS={swing:[[0,0,0],[10,1.1,1.8],[30,3.2,5.6],[50,5.6,9.5]],slow:[[0,0,0],[10,1.4,2.4],[30,4.1,7],[50,8.3,11.6]],rise:[[0,0,0],[10,2,5],[30,4,10],[50,8,16]]};
-// Position mapping: share of the Force swing by frequency. The average drops by 0.9 to 3.8 points at strength 10 to 50, not clearly tied to strength.
-ABS.position=[[10,.45],[20,.21],[30,.08],[40,.05],[50,.03]];ABS.drop=[-4,-1];
+// Position mapping: share of the Force swing by frequency. The average drops by 0.9 to 3.8 points at strength 10 to 50, at 10 Hz by up to 6.6.
+ABS.position=[[10,.6],[20,.21],[30,.08],[40,.05],[50,.03]];ABS.drop=[-4,-1];ABS.slowDrop=[-7,-1];
 function absEffect(strength,frequency,position=false){
- if(position){const a=absEffect(strength,frequency),rows=ABS.position,f=Math.max(10,Math.min(50,frequency)),i=Math.max(1,rows.findIndex(r=>r[0]>=f)),p=rows[i-1],q=rows[i],share=p[1]+(q[1]-p[1])*(f-p[0])/(q[0]-p[0]),small=Math.min(1,strength/10);return {...a,swing:a.swing.map(x=>x*share),rise:ABS.drop.map(x=>x*small)};}
+ if(position){const a=absEffect(strength,frequency),rows=ABS.position,f=Math.max(10,Math.min(50,frequency)),i=Math.max(1,rows.findIndex(r=>r[0]>=f)),p=rows[i-1],q=rows[i],share=p[1]+(q[1]-p[1])*(f-p[0])/(q[0]-p[0]),small=Math.min(1,strength/10);return {...a,swing:a.swing.map(x=>x*share),rise:(frequency<20?ABS.slowDrop:ABS.drop).map(x=>x*small)};}
  const at=(rows,k)=>{const x=Math.min(50,strength),i=Math.max(1,rows.findIndex(r=>r[0]>=x)),a=rows[i-1],b=rows[i];return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0]);};
  return {swing:[at(ABS.swing,1),at(frequency<20?ABS.slow:ABS.swing,2)],rise:[at(ABS.rise,1),at(ABS.rise,2)],above:strength>50,estimated:strength<10||frequency<10};
 }
@@ -908,7 +908,7 @@ function timeGuide(){
 // Invented braking: [seconds, percent] of throttle and foot, and the two phases with active ABS.
 const ABS_EXAMPLE={end:7,high:50,throttle:[[0,100],[.7,100],[.85,0],[3.5,0],[4,45],[4.3,55],[4.7,100],[5.2,100],[5.35,0],[7,0]],foot:[[0,0],[.85,0],[1.15,60],[1.9,62],[2.3,45],[2.9,25],[3.3,0],[5.35,0],[5.6,58],[6.2,55],[7,50]],active:[[1.2,2.3],[5.65,6.9]]};
 // Measured at 60 kgf: [Hz, swing Force, average Force, swing Position, average Position]. Strength 30, and strength 50 at 20 Hz for the chart.
-const ABS_MAPPING={table:[[20,4,7,.81,-3.3],[30,4.4,5.4,.34,-2.2],[40,4.2,6.2,.2,-2.2],[50,4,6.3,.13,-3.2]],high:{swing:[1.4,1.4],rise:[-2.4,-2.4]}};
+const ABS_MAPPING={table:[[10,5.3,7.7,3.2,-3.2],[20,4,7,.81,-3.3],[30,4.4,5.4,.34,-2.2],[40,4.2,6.2,.2,-2.2],[50,4,6.3,.13,-3.2]],high:{swing:[1.4,1.4],rise:[-2.4,-2.4]}};
 function absGuide(id,strength,frequency,fixed){
  const e=ABS_EXAMPLE,a=fixed||(strength&&frequency?absEffect(strength,frequency):null),mid=x=>a?(x[0]+x[1])/2:0,swing=mid(a?.swing),rise=mid(a?.rise);
  const foot=t=>{const i=Math.max(1,e.foot.findIndex(p=>p[0]>=t-1e-9)),p=e.foot[i-1],q=e.foot[i];return p[1]+(q[1]-p[1])*(t-p[0])/(q[0]-p[0]);};
@@ -970,7 +970,7 @@ function updateAbs(r){
  if(!ok||!strength||!frequency){put('absSwing',ok?'0':'—');put('absRise',ok?'0':'—');put('absNote',ok?off+'With strength or frequency at 0 there is no ABS vibration. Set a strength under Effect settings · ABS to see its influence.':'Enter a valid ABS strength and frequency.');return;}
  const a=absEffect(strength,frequency,r.position),range=(x,d)=>fmt(x[0],d)+'–'+fmt(x[1],d)+' % points',more=a.above?'more than ':'about ';
  put('absSwing',more+'±'+range(a.swing,r.position?2:1));put('absRise',(r.position?'about ':more)+range(r.position?a.rise.map(x=>-x).reverse():a.rise,0));
- if(r.position){put('absNote',off+'At strength '+strength+' and '+frequency+' Hz with Position mapping.'+(a.estimated?' This is below the measured range and estimated.':'')+' The higher the frequency, the less reaches the game. Calculated from the Force values and the share measured at 60 kgf with a straight curve at 100 kgf Y-Max. With a softer curve or shorter travel the output probably swings more, that was not measured.');return;}
+ if(r.position){put('absNote',off+'At strength '+strength+' and '+frequency+' Hz with Position mapping.'+(a.estimated?' This is below the measured range and estimated.':'')+' The higher the frequency, the less reaches the game.'+(frequency<20?' Below 20 Hz Position mapping helps little and you can brake clearly less for a moment, so keep strength at 10–15 or use 20 Hz and more.':'')+' Calculated from the Force values and the share measured at 60 kgf with a straight curve at 100 kgf Y-Max. With a softer curve or shorter travel the output probably swings more, that was not measured.');return;}
  put('absNote',off+'At strength '+strength+' and '+frequency+' Hz while you hold 50–80 kgf, with Force mapping.'+(a.estimated?' This is below the measured range and estimated.':'')+' Strength matters most, 10–15 is a good start. Between 20 and 50 Hz the frequency hardly matters, 10 Hz is worse. Measured by foot at about 100 kgf maximum force. A lower Y-Max probably makes the swing larger.');
 }
 function updateHysteresis(r){

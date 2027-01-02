@@ -144,7 +144,7 @@ for(const [settings,check] of [
  assert.equal(JSON.stringify(r.selected),'[[3],[2]]');assert.equal(r.other[0],r.other[1]);assert.equal(r.rest[0],r.rest[1]);
  const o=run("(()=>{const r=calculate(DATA.classes.find(c=>c.name==='GT3 / LMGT3'),{...DEFAULTS,mapping:'Position'});return {...outputRange(r),travel:r.travel}})()");assert.ok(o.press===0&&o.release===0&&o.full===o.travel);
  assert.ok(run("calculate(DATA.classes[0],{...DEFAULTS,mapping:'Other'}).errors.length")>0);
- for(const [s,f,m] of [[10,20,.28],[30,20,.81],[50,20,1.4],[10,30,.11],[30,30,.34],[50,30,.59],[30,40,.2],[50,40,.34],[30,50,.13],[50,50,.22]]){const a=run(`absEffect(${s},${f},true)`);assert.ok(a.swing[0]<=m*1.05&&a.swing[1]>=m*.95,'Position swing '+[s,f,a.swing]);}}
+ for(const [s,f,m] of [[10,10,1],[30,10,3.2],[50,10,5.3],[10,20,.28],[30,20,.81],[50,20,1.4],[10,30,.11],[30,30,.34],[50,30,.59],[30,40,.2],[50,40,.34],[30,50,.13],[50,50,.22]]){const a=run(`absEffect(${s},${f},true)`);assert.ok(a.swing[0]<=m*1.05&&a.swing[1]>=m*.95,'Position swing '+[s,f,a.swing]);}}
 console.log('PASS output deadzone, empty travel and output mapping.');
 run(fs.readFileSync('tests/cases.js','utf8'));
 assert.equal(count,100);

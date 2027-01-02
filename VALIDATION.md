@@ -74,11 +74,11 @@ ABS was triggered through game telemetry while one driver held the pedal by foot
 
 A separate run at 60 kgf gave ±1.3 to 1.4, ±4.0 to 4.3 and ±6.9 to 7.3 at 20 to 50 Hz. The average output also rises by about 2 to 5 points at strength 10, 4 to 10 at 30 and 8 to 16 at 50, because ABS pushes against the foot. The app interpolates between these strengths. Strengths below 10 and frequencies below 10 Hz are estimated. Other maximum forces were not measured.
 
-These values apply to Force mapping. With Position mapping the app multiplies them by the share below. A comparison on 2 January 2027 held about 60 kgf at 100 kgf maximum force with a straight curve, friction 3 / 3 and damping 10 / 5, one press per point:
+These values apply to Force mapping. With Position mapping the app multiplies them by the share of the swing found below: 0.6 at 10 Hz, 0.21 at 20, 0.08 at 30, 0.05 at 40 and 0.03 at 50 Hz. A comparison on 2 January 2027 held about 60 kgf at 100 kgf maximum force with a straight curve, friction 3 / 3 and damping 10 / 5, one press per point:
 
 | Frequency | Strength | Swing, Force / Position | Change of the average, Force / Position |
 | --- | --- | --- | --- |
-| 10 Hz | 10 | ±1.7 / ±0.78 | not usable, force was still rising |
+| 10 Hz | 10 / 30 / 50 | ±1.8, 5.3, 8.9 / ±1.0, 3.2, 5.3 | +1.5, +7.7, +11.1 / −1.3, −3.2, −6.6 |
 | 20 Hz | 10 / 30 / 50 | ±1.3, 4.0, 7.0 / ±0.28, 0.81, 1.4 | +1.9, +7.0, +9.1 / −1.8, −3.3, −2.4 |
 | 30 Hz | 10 / 30 / 50 | ±1.4, 4.4, 7.5 / ±0.11, 0.34, 0.59 | +3.4, +5.4, +11.2 / −2.0, −2.2, −3.3 |
 | 40 Hz | 10 / 30 / 50 | ±1.4, 4.2, 7.0 / ±0.07, 0.20, 0.34 | +3.8, +6.2, +9.9 / −2.1, −2.2, −3.2 |
