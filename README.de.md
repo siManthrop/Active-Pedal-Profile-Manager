@@ -32,11 +32,13 @@ Erscheint bei der G-Kompensation **STOP**, würde die Kraft in einem Teil der Ku
 
 > **Umstieg von 1.0.3 oder älter?** Exportiere deine Bremsprofile neu. Ältere Bremsdateien enthalten eine versteckte Deadzone von 15 % von Y-Max.
 
-**Damping & Friction** zeigt auf der Bremsseite den geschätzten Kraftunterschied zwischen Treten und Lösen. Das Diagramm zeichnet ihn als Schleife. Gib eine Zielbreite in kgf ein und wähle **Set friction from target**, um die Friction-Werte zu setzen. **Release only** lässt die Tretkraft auf der exportierten Kurve. Press Friction kommt zu Y-Max hinzu.
+**Damping & Friction** zeigt auf der Bremsseite den geschätzten Kraftunterschied zwischen Treten und Lösen. Das Diagramm zeichnet ihn als Schleife. Gib eine Zielbreite in kgf ein und wähle **Set friction from target**, um die Friction-Werte zu setzen. **Release only** lässt die Tretkraft auf der exportierten Kurve. Press Friction kommt zu Y-Max hinzu. Die Seite zeigt, um wie viel schwerer das Treten dadurch wird. Mit **Include press friction in Y-Max** wird Y-Max im Export so weit gesenkt, dass der volle Weg die gewünschte Kraft braucht. 100 % Bremsausgabe brauchen dann etwas weniger Kraft. Die Option ist standardmäßig aus.
 
 Die Dämpfung funktioniert genauso: Die Seite zeigt den Widerstand beim Treten und Lösen bei einer wählbaren Pedalgeschwindigkeit. **Set damping from targets** rechnet Zielkräfte in Damping-Werte um. Werte bis 4 oder 5 fühlen sich an wie 0.
 
 **Output deadzone** legt fest, ab welcher Kraft die Bremsausgabe beginnt, in kgf. Der Standardwert ist 2,7 kgf. Die Datei speichert ganze Prozent von Y-Max, deshalb zeigt die Seite die gerundete Kraft und den leeren Weg bis zum Beginn der Bremswirkung. Das Diagramm zeichnet Treten und Lösen als eigene Kurven und markiert den Bereich ohne Bremsausgabe.
+
+Bei eingeschaltetem ABS zeigt die Seite, wie stark das gemessene Bremssignal bei deiner ABS-Stärke schwankt und ansteigt. 10–15 ist ein guter Startwert.
 
 Ein Friction-Schritt ändert die Kraft um etwa 0,8 % von Y-Max. Das Modell beruht auf Aufnahmen an einem Bremspedal bei 35, 64, 90 und 101 kgf Maximalkraft. Werte außerhalb dieses Bereichs sind hochgerechnet. Gas und Kupplung sind nicht geprüft.
 

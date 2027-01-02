@@ -7,6 +7,8 @@
 New on the Brake page, based on measurements with one P-Active brake:
 
 - **Hysteresis:** the chart draws slow pressing and releasing as separate curves. The profile curve without friction and the vehicle reference are optional there. Readouts show the loop width, and **Set friction from target** converts a target width in kgf into friction percentages. One friction step is about 0.8% of Y-Max.
+- **Press friction:** the page shows how much heavier pressing gets. The option **Include press friction in Y-Max** lowers the exported Y-Max so that full travel takes the requested force. Off by default.
+- **ABS:** the page shows the measured swing and rise of the brake output at the chosen strength.
 - **Damping:** the page shows the resistance while pressing and releasing at a chosen pedal speed. **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 have no measurable effect.
 - **Output deadzone:** enter in kgf how much pedal force is needed before the brake output starts. Default 2.7 kgf. Readouts show the empty travel before braking, the travel where it ends and the point of 100% output. The file stores whole percentages of Y-Max.
 - Notices appear when a setting exceeds the force cap or has no effect. The export review repeats the friction notices and the deadzone.

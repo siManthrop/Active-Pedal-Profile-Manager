@@ -50,6 +50,16 @@ for(const force of [35,80,170])for(const mode of ['Release only','Even split','P
 const capped=run("frictionForLoop(60,40,'Release only')");
 assert.equal(capped.reached,false);assert.equal(capped.releaseFriction,run('releaseCeiling'));assert.equal(capped.loop,20);
 for(const bad of ["NaN,40,'Release only'","-1,40,'Release only'","4,0,'Release only'","4,40,'Other'"])assert.throws(()=>run('frictionForLoop('+bad+')'));
+// Press friction included in Y-Max: pressing to full travel takes the requested force, control points stay the same.
+for(const pressFriction of ['Auto',0,3,10,100])for(const friction of ['Auto','On','Off'])for(const cap of [180,40]){
+ ctx.fitSettings={friction,pressFriction,cap};
+ const q=run(`(()=>{const c=DATA.classes.find(c=>c.name==='GT3 / LMGT3'),a=calculate(c,{...DEFAULTS,...fitSettings}),b=calculate(c,{...DEFAULTS,...fitSettings,fitPress:true});
+  return {force:a.force,low:b.force,target:b.target,limited:a.limited===b.limited,press:frictionBranches(b.force,b.vals,b.force).press,same:a.points.every((p,i)=>p.x===b.points[i].x&&p.y===b.points[i].y),start:deadzoneForce(b.force,b.deadzone),errors:b.errors.length,on:b.vals.friction==='On'&&b.vals.pressFriction>0};})()`);
+ assert.ok(!q.errors&&q.limited&&q.same&&q.target===q.force&&Math.abs(q.press-q.force)<1e-9&&Math.abs(q.start-2.7)<=.005*q.low+1e-9);
+ assert.equal(q.low<q.force,q.on);
+}
+// ABS: measured strengths are returned unchanged, others are interpolated.
+assert.deepEqual(JSON.parse(run('JSON.stringify([absEffect(10,20),absEffect(50,10),absEffect(20,50),absEffect(80,30).above,absEffect(5,20).estimated])')),[{swing:[1.1,1.8],rise:[2,5],above:false,estimated:false},{swing:[5.6,11.6],rise:[8,16],above:false,estimated:false},{swing:[2.1500000000000004,3.7],rise:[3,7.5],above:false,estimated:false},true,true]);
 console.log('PASS friction model, release limit and hysteresis targets.');
 // Damping model against recorded resistance in kgf per mechanical stroke per second: [setting, measured].
 for(const [setting,measured] of [[0,1.2],[0,1.4],[5,1.36],[10,2.7],[15,3.9],[25,5.8],[50,11.1],[50,13.9],[75,16.5],[100,21.9],[100,27.7]]){

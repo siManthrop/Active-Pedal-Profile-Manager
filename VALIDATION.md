@@ -50,6 +50,22 @@ Damping values are fits of force against travel, speed and acceleration, with on
 
 Untested: friction at maximum forces outside 35 to 101 kgf, damping below 90 kgf maximum force, and all of these settings on throttle or clutch. The Node.js suite checks the friction and damping models against rounded values from these recordings.
 
+## Press friction included in Y-Max
+
+Press friction adds a constant force on top of the curve, so slow pressing to full travel takes more than Y-Max. The option **Include press friction in Y-Max** exports `target / (1 + 0.008 × press friction)` as Y-Max. With the friction model above, the force at full travel then equals the target. Control points, travel and friction settings are unchanged, and the deadzone percentage is recalculated. Below full travel, pressing stays heavier than the curve without friction. The brake output reaches 100% at the lower Y-Max. This is calculated from the measured model and was not recorded separately on the pedal. The option is off by default.
+
+## ABS and brake output
+
+ABS was triggered through game telemetry while one driver held the pedal by foot at about 50, 70 and 80 kgf. Maximum force was 101 kgf, friction 3 / 3 and damping 10 / 5, with one recording per point. Values are the swing of the brake axis in percentage points of full output.
+
+| Strength | 50 kgf, 20–50 Hz | 70 kgf, 20–50 Hz | 80 kgf, 20–50 Hz | 10 Hz, 50 to 80 kgf |
+| --- | --- | --- | --- | --- |
+| 10 | ±1.1 | ±1.4 to 1.6 | ±1.8 | ±1.4 to 2.4 |
+| 30 | ±3.2 to 3.5 | ±4.5 to 4.8 | ±5.4 to 5.6 | ±4.1 to 7.0 |
+| 50 | ±5.6 to 6.3 | ±7.8 to 8.3 | ±8.9 to 9.5, partly limited by 100% | ±8.3 to 11.6 (50 and 70 kgf only) |
+
+A separate run at 60 kgf gave ±1.3 to 1.4, ±4.0 to 4.3 and ±6.9 to 7.3 at 20 to 50 Hz. The average output also rises by about 2 to 5 points at strength 10, 4 to 10 at 30 and 8 to 16 at 50, because ABS pushes against the foot. The app interpolates between these strengths. Strengths below 10 and frequencies below 10 Hz are estimated. Other maximum forces were not measured.
+
 ## Output deadzone
 
 A SimPro export with a deadzone stores it as `limit_min_y` in the force output mapping (field 41, key 3), in percent. Recordings with 3% at 34.4 kgf and with 2% and 3% at about 80 kgf show output starting at that share of the maximum force of the profile, above its minimum force, and rising linearly to 100% at maximum force. This also held when the mapping block named 90 kgf as its maximum. Profiles created by SimPro name the same maximum force in both blocks, so exports now do too. The output follows the real pedal force including friction. In the friction run at 101 kgf, the force dropped by up to 25 kgf at the turning point without pedal movement, which the chart shows as vertical edges. Only whole percentages were checked. On 31 December 2026 the import of a new brake profile into SimPro and its feel at the pedal were checked by hand and found good. This was not an instrumented measurement.

@@ -37,11 +37,13 @@ If you see **STOP** because G compensation would make the curve non-monotonic, r
 
 > **Coming from 1.0.3 or earlier?** Export your brake profiles again. Older brake files contain a hidden output deadzone of 15% of Y-Max.
 
-**Damping & Friction** on the Brake page shows the estimated force difference between pressing and releasing, and the chart draws it as a loop. Enter a target width in kgf and choose **Set friction from target** to fill in the friction percentages. **Release only** keeps the pressing force on the exported curve. Press friction comes on top of Y-Max.
+**Damping & Friction** on the Brake page shows the estimated force difference between pressing and releasing, and the chart draws it as a loop. Enter a target width in kgf and choose **Set friction from target** to fill in the friction percentages. **Release only** keeps the pressing force on the exported curve. Press friction comes on top of Y-Max: the page shows how much heavier pressing gets. Turn on **Include press friction in Y-Max** to lower the exported Y-Max so that full travel takes the force you asked for. 100% brake output then needs slightly less force. The option is off by default.
 
 Damping works the same way: the page shows the resistance while pressing and releasing at a pedal speed you choose, and **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 feel the same as 0.
 
 **Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
+
+With ABS on, the page shows how much the measured brake output swings and rises at your ABS strength. 10–15 is a good starting strength.
 
 One friction step changes the force by about 0.8% of Y-Max. The model comes from recordings of one brake pedal at 35, 64, 90 and 101 kgf maximum force. Values outside this range are extrapolated. Throttle and clutch are untested. See [validation](VALIDATION.md#pedal-feel-measurements).
 
