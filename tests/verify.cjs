@@ -90,6 +90,11 @@ assert.ok(at(0,.2)>at(10,.2)&&at(10,.2)>at(20,.2)&&at(20,.2)>at(50,.2)&&at(50,1.
 for(const [s,ms] of [[20,137],[30,222],[50,383],[60,462],[100,774]]){
  const p=run(`exampleTravel(${s},()=>0,2,.3,3)`);assert.ok(Math.abs(p.find(q=>q[1]<=.05)[0]*1000/ms-1)<=.16,'Example return '+s);
 }
+// Friction example: easing off by 8 kgf moves the pedal only if the loop is narrower. It always returns fully.
+for(const [s,moves] of [[0,true],[3,true],[10,false],[30,false]]){
+ const p=run(`exampleTravel(0,frictionFoot,3.2,0,${s})`),x=t=>p.find(q=>q[0]>=t-1e-9)[1];
+ assert.equal(x(.79)-x(1.79)>.005,moves,'Ease off '+s);assert.ok(Math.abs(x(.79)-(40-.512*s)/64)<.01);assert.ok(x(3.2)<.001);
+}
 console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));
