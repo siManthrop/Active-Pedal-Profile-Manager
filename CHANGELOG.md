@@ -3,7 +3,7 @@
 ## 1.1.1 · 2027-01-02
 
 - **Effect influence** at the top of the Brake page shows in large type how much ABS makes the brake output swing and how much force press friction adds.
-- **ABS influence** also has a detailed readout directly below the ABS setting. It shows when ABS is off, too.
+- **Tidier pages:** each value now appears once. The list below the chart is replaced by four tiles: maximum force, travel, where braking starts and where 100% brake output is reached. Duplicate readouts for ABS, friction, damping, pedal position and profile name are gone, and long notes are shorter or folded. Class data, reference measurements, manufacturer data and the hydraulic model moved from the Brake page to **Evidence & tests**.
 - **What ABS does to the brake output**, **What friction changes** and **What damping changes:** the new **Explanations** tab covers ABS, friction and damping with example charts, one topic at a time. They show your ABS setting in an example telemetry line, press and release friction separately, and how long the pedal keeps sinking at full force. A measured comparison shows how much less ABS reaches the game with Position mapping.
 - **Explanations in the chart:** numbered bubbles show what ABS, damping, friction and the output setting do with your current values. Each links to the full explanation. They can be turned off. A dashed line shows a fast press with damping: at the end it runs level, because the pedal keeps sinking at constant force.
 - **Brake output follows:** choose Force (default, as before) or Position mapping for the exported brake file. Readouts for ABS, press friction and the output range follow the choice. The output deadzone only applies to Force.
