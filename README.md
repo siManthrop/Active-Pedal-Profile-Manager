@@ -39,7 +39,7 @@ If you see **STOP** because G compensation would make the curve non-monotonic, r
 
 **Damping & Friction** on the Brake page shows the estimated force difference between pressing and releasing, and the chart draws it as a loop. Enter a target width in kgf and choose **Set friction from target** to fill in the friction percentages. **Release only** keeps the pressing force on the exported curve. Press friction comes on top of Y-Max: the page shows how much heavier pressing gets. Turn on **Include press friction in Y-Max** to lower the exported Y-Max so that full travel takes the force you asked for. 100% brake output then needs slightly less force. The option is off by default.
 
-Damping works the same way: the page shows the resistance while pressing and releasing at a pedal speed you choose, and **Set damping from targets** converts target forces into damping percentages. Settings up to 4 or 5 feel the same as 0.
+Damping works the same way: the page shows the resistance while pressing and releasing at a pedal speed you choose, and **Set damping from targets** converts target forces into damping percentages. Settings up to about 5 feel the same as 0. One step is stronger at a higher Y-Max.
 
 **Output deadzone** sets the force needed before the brake output starts, in kgf. The default is 2.7 kgf. The file stores whole percentages of Y-Max, so the page shows the rounded force and the empty travel before braking starts. The chart draws pressing and releasing as separate curves and marks the area without brake output.
 

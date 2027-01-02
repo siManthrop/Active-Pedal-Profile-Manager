@@ -36,6 +36,8 @@ for(const [max,force,setting,add] of [[90,17.4,50,36],[90,17.4,100,71],[90,59,50
 for(const [max,force,setting,release] of [[90,10.5,10,5.3],[90,43.1,10,36.3],[90,81.9,10,74.6],[90,10.5,100,5.2],[90,43.1,100,21.6],[90,81.9,100,40.7],[101,31.2,10,22.4],[101,35.2,10,27.8],[101,17.4,25,7.9],[101,31.2,25,15.1],[35,10.3,10,7.3],[35,17.5,10,14.5]]){
  assert.ok(Math.abs(run(`frictionBranches(${force},{friction:'On',pressFriction:0,releaseFriction:${setting}},${max}).release`)-release)<=1);
 }
+// High settings, pressing only: [maximum force, setting, measured change].
+for(const [max,setting,add] of [[64,20,10.23],[35,20,5.6],[64,30,15.22],[64,40,20.37],[64,50,25.49],[35,30,8.4],[35,40,11.17],[35,50,13.91]])assert.ok(Math.abs(run(`frictionBranches(20,{friction:'On',pressFriction:${setting},releaseFriction:${setting}},${max}).press`)-20-add)<=.2);
 // Repeat series, three slow presses per setting: [maximum force, press, release, press change, release change].
 for(const [max,press,release,add,cut] of [[35,3,3,1.01,.84],[35,5,5,1.38,1.36],[35,10,10,2.8,2.8],[64,1,1,.55,.71],[64,2,2,.95,1.01],[64,3,3,1.53,1.61],[64,5,5,2.57,2.77],[64,10,10,5.16,5.09],[64,5,0,2.55,.03],[64,0,5,.1,2.69],[101,1,1,.98,.84],[101,2,2,1.53,1.64],[101,3,3,2.5,2.3],[101,5,5,4.02,3.98]]){
  const b=run(`frictionBranches(25,{friction:'On',pressFriction:${press},releaseFriction:${release}},${max})`);
@@ -63,19 +65,24 @@ for(const pressFriction of ['Auto',0,3,10,100])for(const friction of ['Auto','On
 assert.deepEqual(JSON.parse(run('JSON.stringify([absEffect(10,20),absEffect(50,10),absEffect(20,50),absEffect(80,30).above,absEffect(5,20).estimated])')),[{swing:[1.1,1.8],rise:[2,5],above:false,estimated:false},{swing:[5.6,11.6],rise:[8,16],above:false,estimated:false},{swing:[2.1500000000000004,3.7],rise:[3,7.5],above:false,estimated:false},true,true]);
 console.log('PASS friction model, release limit and hysteresis targets.');
 // Damping model against recorded resistance in kgf per mechanical stroke per second: [setting, measured].
-for(const [setting,measured] of [[0,1.2],[0,1.4],[5,1.36],[10,2.7],[15,3.9],[25,5.8],[50,11.1],[50,13.9],[75,16.5],[100,21.9],[100,27.7]]){
- assert.ok(Math.abs(run(`dampingForce(${setting},73.67)`)/measured-1)<=.2,'Damping '+setting);
+for(const [max,setting,measured] of [[90,0,1.2],[101,0,1.4],[101,5,1.36],[101,10,2.7],[101,15,3.9],[90,25,5.8],[90,50,11.1],[90,50,13.9],[90,75,16.5],[90,100,21.9],[90,100,27.7]]){
+ assert.ok(Math.abs(run(`dampingForce(${setting},73.67,${max})`)/measured-1)<=.2,'Damping '+setting);
 }
-for(const speed of [50,200,500])for(const target of [2,7,15]){
- const h=run(`dampingForForce(${target},${speed})`);
+// Series with high settings, released without foot contact: resistance and free return from 30 to 5% in ms.
+for(const [max,setting,measured,ms] of [[64,20,4.2,137],[64,30,6.4,222],[64,40,8.5,303],[64,50,10.6,383],[64,60,12.6,462],[64,70,14.7,540],[64,80,16.9,618],[64,90,19,696],[64,100,21,774],[101,50,13.2,321],[101,100,26.4,650]]){
+ assert.ok(Math.abs(run(`dampingForce(${setting},73.67,${max})`)/measured-1)<=.03,'High damping '+setting);
+ assert.ok(Math.abs(run(`returnTime(${setting},${max})`)/ms-1)<=.13,'Return '+setting);
+}
+for(const max of [35,64,101])for(const speed of [50,200,500])for(const target of [2,7,15]){
+ const h=run(`dampingForForce(${target},${speed},${max})`);
  assert.ok(h.setting===0||h.setting>=5);
- assert.equal(h.force,run(`dampingForce(${h.setting},${speed})`));
- assert.equal(h.reached,Math.abs(h.force-target)<=.26*speed/73.67);
+ assert.equal(h.force,run(`dampingForce(${h.setting},${speed},${max})`));
+ assert.equal(h.reached,Math.abs(h.force-target)<=run(`dampingStep(${max})`)*speed/73.67);
 }
-assert.equal(run('dampingForForce(7,200)').setting,10);
-assert.equal(run('dampingForForce(0,200)').setting,0);assert.equal(run('dampingForForce(0,200)').reached,false);
-assert.equal(run('dampingForForce(250,200)').setting,100);assert.equal(run('dampingForForce(250,200)').reached,false);
-for(const bad of ['NaN,200','-1,200','7,0','7,NaN'])assert.throws(()=>run('dampingForForce('+bad+')'));
+assert.equal(run('dampingForForce(7,200,101)').setting,10);assert.equal(run('dampingForForce(7,200,64)').setting,12);
+assert.equal(run('dampingForForce(0,200,90)').setting,0);assert.equal(run('dampingForForce(0,200,90)').reached,false);
+assert.equal(run('dampingForForce(250,200,90)').setting,100);assert.equal(run('dampingForForce(250,200,90)').reached,false);
+for(const bad of ['NaN,200,90','-1,200,90','7,0,90','7,NaN,90','7,200,NaN'])assert.throws(()=>run('dampingForForce('+bad+')'));
 console.log('PASS damping model and damping targets.');
 const s=scripts[4];
 run(s.slice(s.indexOf('const enc76='),s.indexOf('function readFeel85')));

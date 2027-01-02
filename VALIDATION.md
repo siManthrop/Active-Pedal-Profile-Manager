@@ -39,16 +39,22 @@ Recorded with one P-Active brake, SimPro 3.2.7 and firmware V1.0.19. The first s
 | Friction 0 / 3 / 5 / 10 at 35 kgf, loop width | 0.3 / 2.2 / 3.1 / 5.9 kgf | Same model |
 | Friction 5 on one side only at 64 kgf | +2.6 kgf only while pressing, −2.7 kgf only while releasing | Press and release act independently |
 | Friction 10 at 35 kgf, press and release | about +3.0 / −3.0 kgf, loop width 6.1 kgf | Same model (2.8 kgf each) |
-| Damping Press 0 / 25 / 50 / 75 / 100 at 90 kgf | 1.2 / 5.8 / 11.1 / 16.5 / 21.9 kgf at one mechanical stroke per second, pressing only | 0.26 kgf per step, at least 1.2 kgf |
+| Friction 10 / 20 / 30 / 40 / 50 at 64 kgf, pressing | +5.2 / +10.2 / +15.2 / +20.4 / +25.5 kgf | +0.8% of maximum force per step |
+| Friction 10 / 20 / 30 / 40 / 50 at 35 kgf, pressing | +2.8 / +5.6 / +8.4 / +11.2 / +13.9 kgf | Same model |
+| Friction 20 to 50 at 35 and 64 kgf, releasing | 48 to 49% of the curve force wherever the limit applies | At most half of the curve force |
+| Damping 20 / 30 / 40 / 50 / 60 / 70 / 80 / 90 / 100 at 64 kgf, releasing | 4.2 / 6.4 / 8.5 / 10.6 / 12.6 / 14.7 / 16.9 / 19.0 / 21.0 kgf at one mechanical stroke per second | 0.0263 kgf × √maximum force per step |
+| Damping 50 / 100 at 101 kgf, releasing | 13.2 / 26.4 kgf at one mechanical stroke per second | Same model |
+| Damping 20 / 50 / 100 at 64 kgf and 50 / 100 at 101 kgf | 137 / 383 / 774 ms and 321 / 650 ms free return from 30 to 5% of travel | 7.7 ms per step at 64 kgf, falling with √maximum force |
+| Damping Press 0 / 25 / 50 / 75 / 100 at 90 kgf | 1.2 / 5.8 / 11.1 / 16.5 / 21.9 kgf at one mechanical stroke per second, pressing only | About 0.25 kgf per step, at least 1.2 kgf |
 | Damping Release 0 / 50 / 100 at 90 kgf | 1.2 / 13.9 / 27.7 kgf at one mechanical stroke per second, releasing only | Same model |
 | Damping 0 / 5 / 10 / 15 at 101 kgf, press and release equal | 1.4 / 1.4 / 2.7 / 3.9 kgf at one mechanical stroke per second, both directions | Same model |
-| Damping Release 0 / 50 / 100 | ≤125 / 466 / 928 ms free return from 90 to 10% | +9.3 ms per step |
+| Damping Release 0 / 50 / 100 | ≤125 / 466 / 928 ms free return from 90 to 10% | Not used, single recordings |
 
 The change per step was about 0.71 kgf at 90 kgf and 0.80 kgf at 101 kgf, the same share of maximum force. The repeat series gave 0.80% of maximum force per step in both directions at 35, 64 and 101 kgf, with a standard deviation of up to 0.4 kgf between presses. The earlier short run at 35 kgf gave about 0.30 kgf, or 0.86% of maximum force, slightly above the model.
 
-Damping values are fits of force against travel, speed and acceleration, with one mechanical stroke taken as 73.67 mm. The damping run at 101 kgf used friction 3 and five brisk or fast presses per setting. The model agrees with all settings within about 20%. At 50 and above, resistance per speed varied between about 9 and 14 kgf (setting 50) and between 18 and 28 kgf (setting 100) and tended to be lower during the fastest presses. The two series show no change with maximum force, but 90 and 101 kgf are too close to exclude it. Free return time was measured only at 90 kgf and full stroke, and a softer curve may return more slowly.
+Damping values are fits of force against travel, speed and acceleration, with one mechanical stroke taken as 73.67 mm. The damping run at 101 kgf used friction 3 and five brisk or fast presses per setting. The model agrees with all settings within about 20%. At 50 and above, resistance per speed varied between about 9 and 14 kgf (setting 50) and between 18 and 28 kgf (setting 100) and tended to be lower during the fastest presses. The series with high settings on 2 January 2027 used 35, 64 and 101 kgf, a straight curve over the full stroke and three presses per setting, with friction 3 in the damping part. It showed that one damping step grows with the square root of maximum force: 0.21 kgf at 64 and 0.26 kgf at 101 kgf. Slow presses at high damping gave less precise values than the release. The pedal returned fully after every setting. A shorter travel or a progressive curve may change both damping and return time and was not measured.
 
-Untested: friction at maximum forces outside 35 to 101 kgf, damping below 90 kgf maximum force, and all of these settings on throttle or clutch. The Node.js suite checks the friction and damping models against rounded values from these recordings.
+Untested: friction at maximum forces outside 35 to 101 kgf, damping below 64 kgf maximum force or with less than full travel, and all of these settings on throttle or clutch. The Node.js suite checks the friction and damping models against rounded values from these recordings.
 
 ## Press friction included in Y-Max
 

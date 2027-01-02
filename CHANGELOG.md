@@ -4,9 +4,11 @@
 
 - **Effect influence** at the top of the Brake page shows in large type how much ABS makes the brake output swing and how much force press friction adds.
 - **ABS influence** also has a detailed readout directly below the ABS setting. It shows when ABS is off, too.
+- **Damping** now takes Y-Max into account. One step is weaker at a lower Y-Max, for example 0.21 instead of 0.26 kgf per mechanical stroke per second at 64 kgf. Shown forces, **Set damping from targets** and the free return time use new measurements up to 100.
+- **Friction** was measured up to 50 at 35 and 64 kgf and confirms the model. Nothing changes there.
 - Removed notes about an effect option that SimPro does not have.
 
-Exported profiles are the same as with 1.1.0.
+Exported profiles are the same as with 1.1.0 for the same settings.
 
 ## 1.1.0 · 2027-01-02
 
