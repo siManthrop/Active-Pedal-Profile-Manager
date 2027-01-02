@@ -817,7 +817,7 @@ $('oLegend').hidden=r.errors.length>0||!r.deadzone;
  put('hPress',kg(peak.press-r.force));put('hRelease',kg(r.force-peak.release));put('hHalf',kg(half.loop));put('hPeak',kg(peak.loop));put('hTotal',kg(peak.press));
  put('hWarning',hysteresisNotes(r).join(' '));
  const [low,high]=FEEL.range;
- put('hScale','One friction step is about 0.8% of Y-Max, here '+fmt(FEEL.step*r.force,2)+' kgf. Measured on one brake pedal between '+low+' and '+high+' kgf maximum force.'+(r.force<.9*low||r.force>1.1*high?' Your profile is outside that range, so the values are extrapolated.':'')+' Force values ±5% or more.');
+ put('hScale','One friction step is about 0.8% of Y-Max, here '+fmt(FEEL.step*r.force,2)+' kgf. Measured on one brake pedal between '+low+' and '+high+' kgf maximum force.'+(r.force<.9*low||r.force>1.1*high?' Your profile is outside that range, so the values are extrapolated.':'')+' Force as reported by the pedal and SimPro, not checked with an external scale.');
 }
 let activeHelp=null;function showTip(b){const t=$('tooltip');t.textContent=b.dataset.description;t.hidden=false;const rect=b.getBoundingClientRect(),tr=t.getBoundingClientRect();t.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-tr.width-8))+'px';t.style.top=(rect.bottom+tr.height+8<window.innerHeight?rect.bottom+6:Math.max(8,rect.top-tr.height-6))+'px';activeHelp=b;}
 function hideTip(){ $('tooltip').hidden=true;activeHelp=null; }
@@ -1183,7 +1183,7 @@ noteShared.append(el('h2',{},'P-Active · validation record'),
  el('h3',{},'Measured pedal feel · December 2026'),
  el('p',{},'One P-Active brake, SimPro 3.2.7, firmware V1.0.19. First series: 90 kgf maximum force, Position mapping, one recording per setting. Second series: 101 kgf maximum force, equal press and release friction, two slow presses per setting. A short check at 35 kgf maximum force used friction 0 and 10. A damping run at 101 kgf used equal press and release damping and friction 3, with five brisk or fast presses per setting. A repeat series at 35, 64 and 101 kgf used three slow presses per setting. All used the internal sensors at about 960 samples per second.'),
  el('div',{class:'tablewrap'}),
- el('p',{class:'muted'},'Force uses about 100 sensor counts per kgf, derived from the SimPro force curve (±5%) and not checked with a separate load cell. Untested: friction at maximum forces below 35 or above 101 kgf, damping below 90 kgf maximum force, and all settings on throttle or clutch.'));
+ el('p',{class:'muted'},'Force uses about 100 sensor counts per kgf, derived from the SimPro force curve. All values are force as reported by the pedal and SimPro, not checked with an external scale. The repeat series covered about 3–19 kgf at 35, 4–34 kgf at 64 and 8–48 kgf at 101 kgf maximum force. Untested: friction at maximum forces below 35 or above 101 kgf, damping below 90 kgf maximum force, and all settings on throttle or clutch.'));
 noteShared.querySelector('.tablewrap').append(el('table',{id:'feelTable'}));
 $('evidencePage').prepend(noteShared);
 table('feelTable',['Setting','Tested','Result','Model used here'],[
